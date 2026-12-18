@@ -111,38 +111,30 @@
 .hero-foto .hero-imagem-capacete { z-index: 2; transform: scale(1); transform-origin: center bottom; will-change: -webkit-mask-image, mask-image; }
 
 /* ─────────────── TELAS GRANDES ─────────────── */
-@media (min-width: 1500px) 
-{ .comeco-title { font-size: clamp(280px, 18vw, 360px); transform: translateY(70px); } .hero-foto { max-width: 850px; } }
+@media (min-width: 1500px) { .comeco-title { font-size: clamp(280px, 18vw, 360px); transform: scaleX(0.82) translateY(70px); } .hero-foto { max-width: 850px; } }
 
 /* ─────────────── NOTEBOOKS E TABLETS GRANDES ─────────────── */
-@media (max-width: 1200px) 
-{ .comeco { min-height: 800px; padding-left: 5%; padding-right: 5%; } .comeco-title { font-size: clamp(180px, 24vw, 280px); transform: translateY(50px); } .hero-foto { width: min(62vw, 650px); max-width: 100%; pointer-events: auto; } }
+@media (max-width: 1200px) { .comeco { min-height: 800px; padding-left: 5%; padding-right: 5%; } .comeco-title { font-size: clamp(180px, 24vw, 280px); transform: scaleX(0.82) translateY(50px); letter-spacing: 10px; } .hero-foto { width: min(75vw, 650px); max-width: 100%; height: 115%; } .hero-info { bottom: 40px; } }
 
 /* ─────────────── TABLETS ─────────────── */
-@media (max-width: 900px) 
-{ .comeco { position: relative; min-height: 850px; height: 100svh; max-height: 1050px; padding: 100px 5% 190px; overflow: hidden; } .comeco-title { font-size: clamp(180px, 27vw, 250px); letter-spacing: -0.06em; white-space: nowrap; } .hero-foto { width: min(72vw, 560px); max-width: 100%; height: 68%; bottom: 130px; pointer-events: auto; } .hero-info { left: 5%; bottom: 35px; width: 42%; max-width: 330px; } .hero-detalhes { right: 5%; bottom: 35px; width: 38%; max-width: 260px; } .hero-etiqueta { font-size: 12px; } .comeco-sub { font-size: 11px; line-height: 1.5; } }
+@media (max-width: 900px) { .comeco { position: relative; min-height: 850px; height: 100svh; max-height: 1050px; padding: 100px 5% 190px; overflow: hidden; } .hero-titulo-fundo { top: 50%; left: 50%; width: 100%; transform: translate(-50%, -50%); } .comeco-title { width: 100%; font-family: "Impact", "Arial Narrow", sans-serif; font-size: clamp(140px, 23vw, 220px); font-weight: 900; line-height: 1; letter-spacing: 5px; text-align: center; white-space: nowrap; margin: 0; transform: scaleX(0.82); } .hero-foto { width: min(78vw, 560px); max-width: 100%; height: 75%; bottom: 100px; } .hero-info { left: 5%; bottom: 30px; width: 42%; max-width: 330px; } .hero-etiqueta { font-size: 12px; } .comeco-sub { font-size: 11px; line-height: 1.5; } }
 
 /* ─────────────── CELULARES ─────────────── */
-@media (max-width: 600px) 
-{ .comeco { min-height: 760px; height: 100svh; max-height: 950px; padding: 90px 20px 200px; overflow: hidden; } .hero-topo { top: 22px; left: 20px; right: 20px; } .hero-monograma { font-size: 24px; } .hero-marca { font-size: 8px; } .hero-ano::before { width: 20px; margin-right: 8px; } .hero-titulo-fundo { top: 30%; left: 50%; width: 100%; transform: translate(-50%, -50%); } .comeco-title { font-size: clamp(100px, 27vw, 165px); letter-spacing: -0.07em; transform: scaleX(0.88); white-space: nowrap; max-width: 100%; } .hero-foto { width: 100%; max-width: 440px; height: 62%; max-height: 570px; bottom: 155px; pointer-events: auto; } .hero-info { position: absolute; left: 50%; right: auto; bottom: 25px; width: 90%; max-width: 340px; transform: translateX(-50%); text-align: center; display: flex; flex-direction: column; align-items: center; z-index: 5; } .hero-etiqueta { font-size: 11px; margin-bottom: 7px; } .comeco-sub { font-size: 10px; line-height: 1.5; margin-bottom: 12px; text-align: center; } .cssbuttons-io span { padding: 10px 13px; font-size: 11px; } .hero-detalhes { display: none; } }
+@media (max-width: 600px) { .comeco { min-height: 760px; height: 100svh; max-height: 950px; padding: 90px 20px 200px; overflow: hidden; } .hero-titulo-fundo { top: 50%; left: 50%; width: 100%; transform: translate(-50%, -50%); } .comeco-title { width: 100%; font-family: "Impact", "Arial Narrow", sans-serif; font-size: clamp(90px, 23vw, 140px); font-weight: 900; line-height: 1; letter-spacing: 2px; text-align: center; white-space: nowrap; margin: 0; transform: scaleX(0.82); } .hero-foto { width: 100%; max-width: 440px; height: 65%; max-height: 570px; bottom: 145px; } .hero-foto .hero-imagem-base, .hero-foto .hero-imagem-capacete { transform: scale(1.08); transform-origin: center bottom; } .hero-info { position: absolute; left: 50%; right: auto; bottom: 25px; width: 90%; max-width: 340px; transform: translateX(-50%); text-align: center; display: flex; flex-direction: column; align-items: center; z-index: 5; } .hero-etiqueta { font-size: 11px; margin-bottom: 7px; } .comeco-sub { max-width: 280px; font-size: 10px; line-height: 1.5; margin-bottom: 12px; text-align: center; } .cssbuttons-io span { padding: 10px 13px; font-size: 11px; } .hero-detalhes { display: none; } }
 
 /* ─────────────── CELULARES PEQUENOS ─────────────── */
-@media (max-width: 380px) 
-{ .comeco { min-height: 720px; padding-left: 16px; padding-right: 16px; } .hero-topo { left: 16px; right: 16px; } .hero-monograma { font-size: 22px; } .comeco-title { font-size: clamp(90px, 27vw, 115px); } .hero-foto { width: 100%; height: 57%; bottom: 160px; } .hero-info { width: 92%; max-width: 300px; bottom: 22px; } .hero-etiqueta { font-size: 10px; } .comeco-sub { font-size: 9px; } .cssbuttons-io span { padding: 9px 11px; font-size: 10px; } }
+@media (max-width: 380px) { .comeco { min-height: 720px; padding-left: 16px; padding-right: 16px; } .comeco-title { font-size: clamp(85px, 22vw, 110px); letter-spacing: 0; } .hero-foto { height: 60%; bottom: 150px; } .hero-foto .hero-imagem-base, .hero-foto .hero-imagem-capacete { transform: scale(1.05); transform-origin: center bottom; } .hero-info { width: 92%; max-width: 300px; bottom: 22px; } .hero-etiqueta { font-size: 10px; } .comeco-sub { font-size: 9px; } .cssbuttons-io span { padding: 9px 11px; font-size: 10px; } }
 
 /* ─────────────── CELULARES MUITO PEQUENOS ─────────────── */
-@media (max-width: 340px) 
-{ .comeco { min-height: 700px; padding-left: 12px; padding-right: 12px; } .comeco-title { font-size: 26vw; } .hero-foto { height: 53%; bottom: 165px; } .hero-info { width: 94%; } .hero-etiqueta { font-size: 9px; } .comeco-sub { font-size: 9px; line-height: 1.4; } .cssbuttons-io span { padding: 8px 10px; font-size: 9px; } }
+@media (max-width: 340px) { .comeco { min-height: 700px; padding-left: 12px; padding-right: 12px; } .comeco-title { font-size: 21vw; letter-spacing: 0; } .hero-foto { height: 55%; bottom: 155px; } .hero-info { width: 94%; } .hero-etiqueta { font-size: 9px; } .comeco-sub { font-size: 9px; line-height: 1.4; } .cssbuttons-io span { padding: 8px 10px; font-size: 9px; } }
 
 /* ─────────────── TELAS COM POUCA ALTURA ─────────────── */
-@media (max-height: 700px) and (min-width: 601px) 
-{ .comeco { min-height: 650px; } .hero-foto { height: 65%; } }
+@media (max-height: 700px) and (min-width: 601px) { .comeco { min-height: 650px; } .hero-foto { height: 65%; } }
 
 /* ─────────────── CELULARES NA HORIZONTAL ─────────────── */
-@media (max-height: 500px) and (max-width: 900px) 
-{ .comeco { min-height: 600px; height: auto; padding-top: 85px; } .hero-foto { height: 65%; bottom: 120px; } .hero-info { bottom: 18px; } }
+@media (max-height: 500px) and (max-width: 900px) { .comeco { min-height: 600px; height: auto; padding-top: 85px; } .hero-titulo-fundo { top: 50%; } .hero-foto { height: 65%; bottom: 120px; } .hero-info { bottom: 18px; } }
 
- /* ─── EXPERIENCIA ─── */
+/* ─── EXPERIENCIA ─── */
  .section-experiencia { padding: 100px 0; }
  .experiencia-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; }
  .experiencia-img { position: relative; }
