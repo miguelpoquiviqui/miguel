@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página não encontrada. Continue sua viagem pelo Brasil com a Rota Brasil.">
+  <meta name="robots" content="noindex, follow">
+  <title>404 — Caminho não encontrado | Rota Brasil</title>
+  <link rel="icon" href="img/tourism.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --verde-escuro: #101b16; --verde: #294b3b; --verde-claro: #58715d; --verde-destaque: #a9c3a5; --areia: #e9e3d7; --branco: #fff; --fonte-principal: "Manrope",sans-serif; --fonte-secundaria: "DM Sans",sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; overflow-x: hidden; background: var(--verde-escuro); color: var(--branco); font-family: var(--fonte-principal); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    /* PRELOADER */
+    .preloader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--verde-escuro); transition: opacity .7s ease,visibility .7s ease; }
+    .preloader.finalizado { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-conteudo { width: min(420px,calc(100% - 50px)); }
+    .preloader-logo { display: inline-block; margin-bottom: 80px; font-size: 25px; font-weight: 800; letter-spacing: -1.5px; }
+    .preloader-logo span { color: var(--verde-destaque); }
+    .preloader-texto { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; font-family: var(--fonte-secundaria); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+    .preloader-barra { width: 100%; height: 3px; overflow: hidden; background: rgba(255,255,255,.2); }
+    .preloader-linha { display: block; width: 100%; height: 100%; background: var(--branco); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .preloader-conteudo > p { margin-top: 20px; color: rgba(255,255,255,.55); font-family: var(--fonte-secundaria); font-size: 11px; }
+
+    /* HEADER */
+    .header { position: absolute; top: 0; left: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 34px 65px; }
+    .logo { font-size: 23px; font-weight: 800; letter-spacing: -1.5px; }
+    .logo span { color: var(--verde-destaque); }
+    .header-link { display: inline-flex; align-items: center; gap: 12px; padding: 13px 20px; border: 1px solid rgba(255,255,255,.4); font-family: var(--fonte-secundaria); font-size: 10px; font-weight: 700; transition: background .3s ease,color .3s ease; }
+    .header-link:hover { background: var(--branco); color: var(--verde-escuro); }
+
+    /* PÁGINA 404 */
+    .pagina-erro { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100svh; padding: 150px 25px 100px; overflow: hidden; isolation: isolate; }
+    .erro-fundo { position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse at 50% 45%,rgba(65,105,76,.34),transparent 65%); }
+    .erro-circulo { position: absolute; top: 50%; left: 50%; z-index: -1; width: min(750px,90vw); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.07); border-radius: 50%; transform: translate(-50%,-50%); }
+    .erro-circulo::before,.erro-circulo::after { position: absolute; inset: 45px; border: 1px solid rgba(255,255,255,.055); border-radius: 50%; content: ""; }
+    .erro-circulo::after { inset: 100px; }
+    .erro-conteudo { width: min(850px,100%); text-align: center; }
+    .erro-etiqueta { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 30px; color: var(--verde-destaque); font-family: var(--fonte-secundaria); font-size: 10px; font-weight: 800; letter-spacing: 3px; }
+    .erro-etiqueta::before,.erro-etiqueta::after { width: 25px; height: 1px; background: var(--verde-destaque); content: ""; }
+    .erro-numero { margin-bottom: 5px; color: var(--areia); font-size: clamp(130px,25vw,270px); font-weight: 800; line-height: .85; letter-spacing: -18px; }
+    .erro-numero span { color: var(--verde-destaque); }
+    .erro-conteudo h1 { margin-top: 35px; font-size: clamp(30px,5vw,52px); font-weight: 600; letter-spacing: -2px; }
+    .erro-conteudo > p { max-width: 480px; margin: 20px auto 0; color: rgba(255,255,255,.62); font-family: var(--fonte-secundaria); font-size: 14px; line-height: 1.9; }
+    .erro-acoes { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 38px; }
+    .botao { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 55px; padding: 0 25px; background: var(--areia); color: var(--verde-escuro); font-family: var(--fonte-secundaria); font-size: 10px; font-weight: 800; letter-spacing: .5px; transition: transform .3s ease,background .3s ease; }
+    .botao:hover { transform: translateY(-3px); background: var(--branco); }
+    .botao-secundario { border: 1px solid rgba(255,255,255,.35); background: transparent; color: var(--branco); }
+    .botao-secundario:hover { background: rgba(255,255,255,.1); color: var(--branco); }
+    .erro-rodape { position: absolute; right: 65px; bottom: 30px; left: 65px; display: flex; justify-content: space-between; color: rgba(255,255,255,.4); font-family: var(--fonte-secundaria); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+
+    /* ANIMAÇÕES */
+    .animar { opacity: 0; transform: translateY(25px); }
+    .pagina-erro.visivel .animar { animation: aparecer .8s cubic-bezier(.22,.8,.2,1) forwards; }
+    .pagina-erro.visivel .animar:nth-child(1) { animation-delay: .1s; }
+    .pagina-erro.visivel .animar:nth-child(2) { animation-delay: .2s; }
+    .pagina-erro.visivel .animar:nth-child(3) { animation-delay: .35s; }
+    .pagina-erro.visivel .animar:nth-child(4) { animation-delay: .5s; }
+    .pagina-erro.visivel .animar:nth-child(5) { animation-delay: .65s; }
+    @keyframes aparecer { to { opacity: 1; transform: translateY(0); } }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 760px) {
+      .header { padding: 25px 22px; }
+      .logo { font-size: 21px; }
+      .header-link { padding: 11px 13px; font-size: 9px; }
+      .pagina-erro { min-height: 100svh; padding: 130px 22px 110px; }
+      .erro-numero { font-size: clamp(125px,35vw,210px); letter-spacing: -10px; }
+      .erro-conteudo h1 { margin-top: 28px; font-size: 34px; letter-spacing: -1.5px; }
+      .erro-conteudo > p { font-size: 13px; }
+      .erro-rodape { right: 22px; bottom: 22px; left: 22px; gap: 15px; font-size: 7px; letter-spacing: 1px; }
+      .erro-circulo { width: 120vw; }
+    }
+    @media (max-width: 380px) {
+      .erro-numero { font-size: 115px; }
+      .erro-acoes { flex-direction: column; align-items: stretch; }
+      .botao { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .animar { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader">
+    <div class="preloader-conteudo">
+      <a href="index.html" class="preloader-logo">ROTA<span>BRASIL.</span></a>
+
+      <div class="preloader-texto">
+        <span>PREPARANDO SUA PRÓXIMA VIAGEM</span>
+        <span class="preloader-carregando">0%</span>
+      </div>
+
+      <div class="preloader-barra">
+        <span class="preloader-linha"></span>
+      </div>
+
+      <p>O Brasil espera por você.</p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">ROTA<span>BRASIL.</span></a>
+    <a href="index.html" class="header-link">VOLTAR AO INÍCIO <span>↗</span></a>
+  </header>
+
+  <!-- ERRO -->
+  <main class="pagina-erro">
+
+    <div class="erro-fundo"></div>
+    <div class="erro-circulo"></div>
+
+    <div class="erro-conteudo">
+
+      <span class="erro-etiqueta animar">PARECE QUE NOS PERDEMOS</span>
+
+      <div class="erro-numero animar">4<span>0</span>4</div>
+
+      <h1 class="animar">Este caminho não existe.</h1>
+
+      <p class="animar">
+        A página que você está procurando não foi encontrada ou não está mais disponível. Mas não se preocupe: ainda existem muitos caminhos para descobrir.
+      </p>
+
+      <div class="erro-acoes animar">
+        <a href="index.html" class="botao">VOLTAR PARA A HOME <span>↗</span></a>
+        <button type="button" class="botao botao-secundario" id="voltarPagina">VOLTAR À PÁGINA ANTERIOR <span>←</span></button>
+      </div>
+
+    </div>
+
+    <div class="erro-rodape">
+      <span>ROTA BRASIL — EXPLORE NOVOS CAMINHOS</span>
+      <span>ERRO 404 / PÁGINA NÃO ENCONTRADA</span>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const preloader = document.querySelector(".preloader");
+      const porcentagem = document.querySelector(".preloader-carregando");
+      const barra = document.querySelector(".preloader-linha");
+      const pagina = document.querySelector(".pagina-erro");
+
+      let progresso = 0;
+      let finalizado = false;
+
+      const intervalo = setInterval(() => {
+        if (finalizado) return;
+
+        progresso = Math.min(progresso + Math.floor(Math.random() * 8) + 3, 90);
+
+        if (porcentagem) porcentagem.textContent = `${progresso}%`;
+        if (barra) barra.style.transform = `scaleX(${progresso / 100})`;
+      }, 100);
+
+      function finalizarPreloader() {
+        if (finalizado) return;
+
+        finalizado = true;
+        clearInterval(intervalo);
+
+        if (porcentagem) porcentagem.textContent = "100%";
+        if (barra) barra.style.transform = "scaleX(1)";
+
+        setTimeout(() => {
+          if (preloader) {
+            preloader.classList.add("finalizado");
+            setTimeout(() => preloader.remove(), 750);
+          }
+
+          if (pagina) pagina.classList.add("visivel");
+        }, 350);
+      }
+
+      if (document.readyState === "complete") {
+        setTimeout(finalizarPreloader, 400);
+      } else {
+        window.addEventListener("load", finalizarPreloader, { once: true });
+        setTimeout(finalizarPreloader, 4500);
+      }
+
+      // VOLTAR À PÁGINA ANTERIOR
+      const voltarPagina = document.querySelector("#voltarPagina");
+
+      if (voltarPagina) {
+        voltarPagina.addEventListener("click", () => {
+          if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+            window.history.back();
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      }
+
+    });
+  </script>
+
+</body>
+</html>

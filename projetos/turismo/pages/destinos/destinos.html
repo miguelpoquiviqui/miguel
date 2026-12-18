@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore destinos incríveis pelo Brasil com a Rota Brasil. Descubra paisagens, culturas e experiências inesquecíveis.">
+  <title>Destinos | Rota Brasil</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../img/tourism.png" type="image/x-icon">
+  <link rel="stylesheet" href="destinos.css">
+</head>
+
+<body class="carregando">
+
+  <!-- PRELOADER -->
+  <div class="preloader" aria-label="Carregando a Rota Brasil">
+    <div class="preloader-conteudo">
+      <a href="../../index.html" class="preloader-logo">ROTA<span>BRASIL.</span></a>
+
+      <div class="preloader-texto">
+        <span>PREPARANDO SUA PRÓXIMA VIAGEM</span>
+        <span class="preloader-carregando">0%</span>
+      </div>
+
+      <div class="preloader-barra">
+        <span class="preloader-linha"></span>
+      </div>
+
+      <p>O Brasil espera por você.</p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="destinos-hero" id="inicio">
+
+    <div class="hero-fundo">
+      <img src="../../img/noronha.jpg" alt="Paisagem paradisíaca de Fernando de Noronha">
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <!-- HEADER -->
+    <header class="hero-header">
+
+      <a href="../../index.html" class="logo">ROTA<span>BRASIL.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="../../index.html">Início</a>
+        <a href="../sobre/sobre.html">Sobre nós</a>
+        <a href="destinos.html" class="link-atual">Destinos</a>
+        <a href="../experiencias/experiencias.html">Experiências</a>
+        <a href="../../index.html#contato" class="menu-contato">Planeje sua viagem</a>
+      </nav>
+
+    </header>
+
+    <div class="hero-conteudo">
+      <span class="hero-etiqueta">DESCUBRA O BRASIL</span>
+
+      <h1>
+        Seu próximo destino está <span>mais perto.</span>
+      </h1>
+
+      <p>
+        De paisagens naturais impressionantes a cidades cheias de história, existe um Brasil inteiro esperando para ser descoberto.
+      </p>
+
+      <a href="#destinos" class="hero-link">EXPLORE OS DESTINOS <span>↓</span></a>
+    </div>
+
+
+  </section>
+
+  <main>
+
+    <!-- INTRODUÇÃO -->
+    <section class="destinos-introducao section">
+
+      <div class="container">
+
+        <div class="introducao-grid">
+          <h2>
+            Cada lugar tem uma história. <span>Qual será a sua?</span>
+          </h2>
+
+          <p>
+            O Brasil reúne cenários que parecem pertencer a mundos diferentes. Selecionamos alguns destinos para inspirar sua próxima jornada e ajudar você a descobrir novas formas de viver e conhecer o país.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DESTINOS -->
+    <section class="destinos-lista section" id="destinos">
+
+      <div class="container">
+
+        <div class="destinos-topo">
+          <div>
+            <span class="pequeno-titulo">SUA PRÓXIMA EXPERIÊNCIA</span>
+            <h2>Lugares que ficam <span>na memória.</span></h2>
+          </div>
+
+          <p>Explore diferentes regiões e encontre o cenário perfeito para sua próxima viagem.</p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filtros" aria-label="Filtrar destinos">
+          <button class="filtro ativo" data-filtro="todos" type="button">Todos os destinos</button>
+          <button class="filtro" data-filtro="natureza" type="button">Natureza</button>
+          <button class="filtro" data-filtro="praias" type="button">Praias</button>
+          <button class="filtro" data-filtro="cultura" type="button">Cultura e história</button>
+        </div>
+
+        <!-- CARDS -->
+        <div class="destinos-grid">
+
+          <article class="destino-card" data-categoria="natureza">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/bonito.jpg" alt="Paisagens naturais de Bonito" loading="lazy">
+              <span class="destino-numero">01</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>CENTRO-OESTE</span>
+                <span>BONITO — MS</span>
+              </div>
+              <h3>Bonito</h3>
+              <p>Rios de águas cristalinas, grutas impressionantes e experiências únicas em meio à natureza.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="natureza">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/chapada.jpg" alt="Cachoeiras e paisagens da Chapada dos Veadeiros" loading="lazy">
+              <span class="destino-numero">02</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>CENTRO-OESTE</span>
+                <span>ALTO PARAÍSO — GO</span>
+              </div>
+              <h3>Chapada dos Veadeiros</h3>
+              <p>Cachoeiras exuberantes, trilhas e paisagens naturais que revelam a beleza do cerrado brasileiro.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="praias">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/jeri.jpg" alt="Praias e dunas de Jericoacoara" loading="lazy">
+              <span class="destino-numero">03</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>NORDESTE</span>
+                <span>JIJOCA DE JERICOACOARA — CE</span>
+              </div>
+              <h3>Jericoacoara</h3>
+              <p>Dunas douradas, lagoas paradisíacas e praias que transformam cada pôr do sol em espetáculo.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="cultura">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/salvador.jpg" alt="Centro histórico de Salvador" loading="lazy">
+              <span class="destino-numero">04</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>NORDESTE</span>
+                <span>SALVADOR — BA</span>
+              </div>
+              <h3>Salvador</h3>
+              <p>História, cultura, gastronomia e praias que expressam toda a energia e identidade baiana.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="cultura">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/cristo.jpg" alt="Cristo Redentor no Rio de Janeiro" loading="lazy">
+              <span class="destino-numero">05</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>SUDESTE</span>
+                <span>RIO DE JANEIRO — RJ</span>
+              </div>
+              <h3>Rio de Janeiro</h3>
+              <p>Entre montanhas, mar e cultura, uma cidade que transforma cada paisagem em um cartão-postal.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="natureza">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/iguacu.jpg" alt="Cataratas do Iguaçu" loading="lazy">
+              <span class="destino-numero">06</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>SUL</span>
+                <span>FOZ DO IGUAÇU — PR</span>
+              </div>
+              <h3>Foz do Iguaçu</h3>
+              <p>A força da natureza em um espetáculo de águas, quedas gigantescas e paisagens impressionantes.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="natureza">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/lencois.jpg" alt="Dunas e lagoas dos Lençóis Maranhenses" loading="lazy">
+              <span class="destino-numero">07</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>NORDESTE</span>
+                <span>MARANHÃO — MA</span>
+              </div>
+              <h3>Lençóis Maranhenses</h3>
+              <p>Um cenário extraordinário de dunas claras e lagoas que revelam a beleza singular do Brasil.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="praias">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/noronha.jpg" alt="Praias de Fernando de Noronha" loading="lazy">
+              <span class="destino-numero">08</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>NORDESTE</span>
+                <span>FERNANDO DE NORONHA — PE</span>
+              </div>
+              <h3>Fernando de Noronha</h3>
+              <p>Águas cristalinas, vida marinha e praias que convidam a desacelerar e contemplar.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="destino-card" data-categoria="cultura">
+            <a href="#planeje" class="destino-imagem">
+              <img src="../../img/ouro.jpg" alt="Arquitetura histórica de Ouro Preto" loading="lazy">
+              <span class="destino-numero">09</span>
+              <span class="destino-seta">↗</span>
+            </a>
+            <div class="destino-informacoes">
+              <div class="destino-localizacao">
+                <span>SUDESTE</span>
+                <span>MINAS GERAIS — MG</span>
+              </div>
+              <h3>Ouro Preto</h3>
+              <p>Ruas de pedra, arquitetura colonial e uma história que permanece viva em cada detalhe.</p>
+              <a href="#planeje" class="destino-link">CONHECER DESTINO <span>↗</span></a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="filtro-vazio" hidden>Nenhum destino encontrado nesta categoria.</p>
+
+      </div>
+
+    </section>
+
+    <!-- EXPERIÊNCIAS -->
+    <section class="destinos-experiencias section">
+
+      <div class="experiencias-imagem">
+        <img src="../../img/lencois.jpg" alt="Paisagem natural brasileira" loading="lazy">
+      </div>
+
+      <div class="experiencias-overlay"></div>
+
+      <div class="container experiencias-conteudo">
+
+        <span class="secao-etiqueta">MUITO ALÉM DO DESTINO</span>
+
+        <h2>
+          Viajar é descobrir o que existe <span>além do caminho.</span>
+        </h2>
+
+        <p>
+          Conhecer um lugar também é experimentar sua cultura, provar novos sabores, encontrar pessoas e construir memórias que acompanham você por toda a vida.
+        </p>
+
+        <a href="../../index.html#experiencias" class="botao">DESCUBRA EXPERIÊNCIAS <span>↗</span></a>
+
+      </div>
+
+      <span class="experiencias-legenda">BRASIL — EXPERIÊNCIAS QUE TRANSFORMAM</span>
+
+    </section>
+
+    <!-- CHAMADA FINAL -->
+    <section class="destinos-cta section" id="planeje">
+
+      <div class="container cta-grid">
+
+        <div>
+          <span class="secao-etiqueta">SUA PRÓXIMA JORNADA COMEÇA AQUI</span>
+          <h2>O Brasil tem um lugar esperando por <span>você.</span></h2>
+        </div>
+
+        <div class="cta-texto">
+          <p>
+            Escolha seu próximo destino, prepare as malas e permita-se viver novas histórias. A próxima experiência inesquecível pode começar agora.
+          </p>
+
+          <a href="../../index.html#contato" class="botao botao-verde">PLANEJE SUA VIAGEM <span>↗</span></a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-principal">
+
+        <div class="footer-marca">
+          <a href="../../index.html" class="logo footer-logo">ROTA<span>BRASIL.</span></a>
+          <p>Descubra o Brasil por novos caminhos. Encontre destinos, viva experiências e colecione histórias.</p>
+        </div>
+
+        <div class="footer-coluna">
+          <span class="footer-titulo">NAVEGAÇÃO</span>
+          <a href="../../index.html">Início</a>
+          <a href="../sobre/sobre.html">Sobre nós</a>
+          <a href="#destinos">Destinos</a>
+          <a href="../../index.html#experiencias">Experiências</a>
+        </div>
+
+        <div class="footer-coluna">
+          <span class="footer-titulo">DESCUBRA</span>
+          <a href="#destinos">Natureza</a>
+          <a href="#destinos">Praias</a>
+          <a href="#destinos">Cultura e história</a>
+        </div>
+
+        <div class="footer-coluna footer-contato">
+          <span class="footer-titulo">VAMOS CONVERSAR?</span>
+          <p>Está pensando na próxima viagem?</p>
+          <a href="../../index.html#contato" class="footer-link">Entre em contato ↗</a>
+        </div>
+
+      </div>
+
+      <div class="footer-inferior">
+        <p>© <span data-ano></span> Rota Brasil. Todos os direitos reservados.</p>
+        <p>Site desenvolvido por <a href="https://miguelpoquiviqui.github.io/miguel/" target="_blank" rel="noopener noreferrer">Miguel Poquiviqui</a></p>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="destinos.js"></script>
+</body>
+</html>

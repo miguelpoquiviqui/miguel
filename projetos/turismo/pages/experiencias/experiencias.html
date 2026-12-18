@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubra experiências únicas pelo Brasil: natureza, aventura, cultura e gastronomia com a Rota Brasil.">
+  <title>Experiências | Rota Brasil</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../img/tourism.png" type="image/x-icon">
+  <link rel="stylesheet" href="experiencias.css">
+</head>
+
+<body class="carregando">
+
+  <!-- PRELOADER -->
+  <div class="preloader" aria-label="Carregando a Rota Brasil">
+    <div class="preloader-conteudo">
+      <a href="../../index.html" class="preloader-logo">ROTA<span>BRASIL.</span></a>
+
+      <div class="preloader-texto">
+        <span>PREPARANDO SUA PRÓXIMA VIAGEM</span>
+        <span class="preloader-carregando">0%</span>
+      </div>
+
+      <div class="preloader-barra">
+        <span class="preloader-linha"></span>
+      </div>
+
+      <p>O Brasil espera por você.</p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="experiencias-hero" id="inicio">
+
+    <div class="hero-fundo">
+      <img src="../../img/lencois.jpg" alt="Paisagem dos Lençóis Maranhenses">
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <!-- HEADER -->
+    <header class="hero-header">
+
+      <a href="../../index.html" class="logo">ROTA<span>BRASIL.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="../../index.html">Início</a>
+        <a href="../sobre/sobre.html">Sobre nós</a>
+        <a href="../destinos/destinos.html">Destinos</a>
+        <a href="experiencias.html" class="link-atual">Experiências</a>
+        <a href="../../pages/viajantes/viajantes.html">Viajantes</a>
+        <a href="../../index.html#contato" class="menu-contato">Planeje sua viagem</a>
+      </nav>
+
+    </header>
+
+    <div class="hero-conteudo">
+      <span class="hero-etiqueta">VIVA O BRASIL DE OUTRA FORMA</span>
+
+      <h1>
+        Não é apenas viajar. É <span>sentir.</span>
+      </h1>
+
+      <p>
+        Descubra experiências que despertam os sentidos, aproximam culturas e transformam cada viagem em uma história única.
+      </p>
+
+      <a href="#experiencias" class="hero-link">DESCUBRA EXPERIÊNCIAS <span>↓</span></a>
+    </div>
+
+  </section>
+
+  <main>
+
+    <!-- INTRODUÇÃO -->
+    <section class="experiencias-introducao section">
+
+      <div class="container">
+
+        <div class="secao-cabecalho">
+          <span class="secao-numero">01 / MAIS QUE UMA VIAGEM</span>
+          <span class="secao-linha"></span>
+          <span class="secao-etiqueta">VIVA CADA MOMENTO</span>
+        </div>
+
+        <div class="introducao-grid">
+          <h2>
+            Existem viagens que você faz. E experiências que <span>levam você.</span>
+          </h2>
+
+          <p>
+            Cada região do Brasil guarda sensações diferentes. O som da natureza, os sabores de cada cidade, a energia das pessoas e paisagens que fazem a gente enxergar o mundo de outro jeito.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EXPERIÊNCIAS EM DESTAQUE -->
+    <section class="experiencias-lista section" id="experiencias">
+
+      <div class="container">
+
+        <div class="experiencias-topo">
+          <div>
+            <span class="pequeno-titulo">O BRASIL EM DIFERENTES PERSPECTIVAS</span>
+            <h2>Uma infinidade de formas de <span>descobrir.</span></h2>
+          </div>
+
+          <p>
+            Seja para desacelerar, explorar novos caminhos ou conhecer outras culturas, existe uma experiência esperando por você.
+          </p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filtros" aria-label="Filtrar experiências">
+          <button class="filtro ativo" type="button" data-filtro="todas">Todas</button>
+          <button class="filtro" type="button" data-filtro="natureza">Natureza</button>
+          <button class="filtro" type="button" data-filtro="aventura">Aventura</button>
+          <button class="filtro" type="button" data-filtro="cultura">Cultura</button>
+          <button class="filtro" type="button" data-filtro="gastronomia">Gastronomia</button>
+        </div>
+
+        <!-- CARDS -->
+        <div class="experiencias-grid">
+
+          <article class="experiencia-card" data-categoria="natureza">
+            <a href="../destinos/destinos.html" class="experiencia-imagem">
+              <img src="../../img/lencois.jpg" alt="Dunas e lagoas dos Lençóis Maranhenses" loading="lazy">
+              <span class="experiencia-numero">01</span>
+              <span class="experiencia-seta">↗</span>
+            </a>
+            <div class="experiencia-info">
+              <span class="experiencia-categoria">NATUREZA</span>
+              <h3>Entre dunas e lagoas</h3>
+              <p>Contemple paisagens extraordinárias e descubra a beleza dos cenários naturais brasileiros.</p>
+              <a href="../destinos/destinos.html" class="experiencia-link">EXPLORAR DESTINOS <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="experiencia-card" data-categoria="aventura">
+            <a href="../destinos/destinos.html" class="experiencia-imagem">
+              <img src="../../img/iguacu.jpg" alt="Cataratas do Iguaçu" loading="lazy">
+              <span class="experiencia-numero">02</span>
+              <span class="experiencia-seta">↗</span>
+            </a>
+            <div class="experiencia-info">
+              <span class="experiencia-categoria">AVENTURA</span>
+              <h3>Força da natureza</h3>
+              <p>Explore paisagens grandiosas, sinta a energia das águas e aproxime-se da natureza.</p>
+              <a href="../destinos/destinos.html" class="experiencia-link">EXPLORAR DESTINOS <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="experiencia-card" data-categoria="cultura">
+            <a href="../destinos/destinos.html" class="experiencia-imagem">
+              <img src="../../img/ouro.jpg" alt="Arquitetura histórica de Ouro Preto" loading="lazy">
+              <span class="experiencia-numero">03</span>
+              <span class="experiencia-seta">↗</span>
+            </a>
+            <div class="experiencia-info">
+              <span class="experiencia-categoria">CULTURA</span>
+              <h3>Histórias pelo caminho</h3>
+              <p>Conheça cidades históricas, tradições e patrimônios que ajudam a contar a história do país.</p>
+              <a href="../destinos/destinos.html" class="experiencia-link">EXPLORAR DESTINOS <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="experiencia-card" data-categoria="natureza">
+            <a href="../destinos/destinos.html" class="experiencia-imagem">
+              <img src="../../img/noronha.jpg" alt="Paisagem de Fernando de Noronha" loading="lazy">
+              <span class="experiencia-numero">04</span>
+              <span class="experiencia-seta">↗</span>
+            </a>
+            <div class="experiencia-info">
+              <span class="experiencia-categoria">NATUREZA</span>
+              <h3>O encontro com o mar</h3>
+              <p>Descubra águas cristalinas, vida marinha e cenários que convidam a contemplar.</p>
+              <a href="../destinos/destinos.html" class="experiencia-link">EXPLORAR DESTINOS <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="experiencia-card" data-categoria="gastronomia">
+            <a href="../destinos/destinos.html" class="experiencia-imagem">
+              <img src="../../img/cristo.jpg" alt="Paisagem do Rio de Janeiro" loading="lazy">
+              <span class="experiencia-numero">05</span>
+              <span class="experiencia-seta">↗</span>
+            </a>
+            <div class="experiencia-info">
+              <span class="experiencia-categoria">GASTRONOMIA</span>
+              <h3>Sabores do Brasil</h3>
+              <p>Descubra a diversidade da culinária brasileira e os sabores que representam cada região.</p>
+              <a href="../destinos/destinos.html" class="experiencia-link">EXPLORAR DESTINOS <span>↗</span></a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="filtro-vazio" hidden>Nenhuma experiência encontrada nesta categoria.</p>
+
+      </div>
+
+    </section>
+
+    <!-- NATUREZA -->
+    <section class="experiencia-natureza section">
+
+      <div class="natureza-imagem">
+        <img src="../../img/iguacu.jpg" alt="A grandiosidade das Cataratas do Iguaçu" loading="lazy">
+      </div>
+
+      <div class="natureza-overlay"></div>
+
+      <div class="container natureza-conteudo">
+
+        <h2>
+          Respire fundo. O mundo lá fora é <span>extraordinário.</span>
+        </h2>
+
+        <p>
+          Caminhos cercados pelo verde, águas que revelam sua força e paisagens que fazem o tempo parecer passar mais devagar. Permita-se viver o Brasil em sua forma mais natural.
+        </p>
+
+        <a href="../destinos/destinos.html" class="botao">ENCONTRE SEU DESTINO <span>↗</span></a>
+
+      </div>
+
+      <span class="natureza-legenda">A NATUREZA BRASILEIRA — UMA EXPERIÊNCIA PARA SENTIR</span>
+
+    </section>
+
+    <!-- CULTURA -->
+    <section class="experiencia-cultura section">
+
+      <div class="container">
+
+        <div class="cultura-grid">
+
+          <div class="cultura-imagem">
+            <img src="../../img/ouro.jpg" alt="Arquitetura e história de Ouro Preto" loading="lazy">
+            <span>TRADIÇÃO QUE ATRAVESSA GERAÇÕES</span>
+          </div>
+
+          <div class="cultura-conteudo">
+            <span class="pequeno-titulo">CADA REGIÃO, UMA NOVA DESCOBERTA</span>
+
+            <h2>
+              Um país de muitas vozes, sabores e <span>histórias.</span>
+            </h2>
+
+            <p>
+              A cultura brasileira está presente em cada detalhe: nas festas populares, na arquitetura, na música, na culinária e na maneira acolhedora de receber quem chega.
+            </p>
+
+            <p>
+              Conhecer o Brasil também é se aproximar das pessoas e descobrir as histórias que tornam cada lugar especial.
+            </p>
+
+            <a href="../destinos/destinos.html" class="link-texto">DESCUBRA A CULTURA BRASILEIRA <span>↗</span></a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="experiencias-cta section" id="planeje">
+
+      <div class="container cta-grid">
+
+        <div>
+
+          <h2>
+            A melhor experiência é aquela que ainda está por <span>vir.</span>
+          </h2>
+        </div>
+
+        <div class="cta-texto">
+          <p>
+            Escolha um caminho, descubra novos lugares e viva momentos que vão muito além das fotografias. Seu próximo capítulo começa com uma viagem.
+          </p>
+
+          <a href="../../index.html#contato" class="botao botao-verde">PLANEJE SUA VIAGEM <span>↗</span></a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-principal">
+
+        <div class="footer-marca">
+          <a href="../../index.html" class="logo footer-logo">ROTA<span>BRASIL.</span></a>
+          <p>Descubra o Brasil por novos caminhos. Encontre destinos, viva experiências e colecione histórias.</p>
+        </div>
+
+        <div class="footer-coluna">
+          <span class="footer-titulo">NAVEGAÇÃO</span>
+          <a href="../../index.html">Início</a>
+          <a href="../sobre/sobre.html">Sobre nós</a>
+          <a href="../destinos/destinos.html">Destinos</a>
+          <a href="#experiencias">Experiências</a>
+        </div>
+
+        <div class="footer-coluna">
+          <span class="footer-titulo">EXPERIÊNCIAS</span>
+          <a href="#experiencias">Natureza</a>
+          <a href="#experiencias">Aventura</a>
+          <a href="#experiencias">Cultura</a>
+          <a href="#experiencias">Gastronomia</a>
+        </div>
+
+        <div class="footer-coluna footer-contato">
+          <span class="footer-titulo">VAMOS CONVERSAR?</span>
+          <p>Está pensando na próxima viagem?</p>
+          <a href="../../index.html#contato" class="footer-link">Entre em contato ↗</a>
+        </div>
+
+      </div>
+
+      <div class="footer-inferior">
+        <p>© <span data-ano></span> Rota Brasil. Todos os direitos reservados.</p>
+        <p>Site desenvolvido por <a href="https://miguelpoquiviqui.github.io/miguel/" target="_blank" rel="noopener noreferrer">Miguel Poquiviqui</a></p>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="experiencias.js"></script>
+</body>
+</html>

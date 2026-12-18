@@ -1,0 +1,514 @@
+
+/* =========================================================
+   ROTA BRASIL — CSS COMPLETO
+   Identidade visual: Editorial / Turismo / Premium
+========================================================= */
+
+/* FONTES E VARIÁVEIS */
+
+:root {
+  --verde-escuro: #101b16;
+  --verde: #294b3b;
+  --verde-claro: #58715d;
+  --areia: #e9e3d7;
+  --areia-clara: #f5f2eb;
+  --branco: #ffffff;
+  --preto: #171a17;
+  --cinza: #777c74;
+  --linha: rgba(23, 26, 23, .16);
+  --fonte-principal: "Manrope", sans-serif;
+  --fonte-secundaria: "DM Sans", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body { width: 100%; overflow-x: hidden; background: var(--areia-clara); color: var(--preto); font-family: var(--fonte-principal); -webkit-font-smoothing: antialiased; }
+
+body.carregando { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+
+button { color: inherit; font: inherit; }
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+::selection { background: var(--verde); color: var(--branco); }
+
+.container { width: min(1320px, calc(100% - 120px)); margin: 0 auto; }
+
+.section { padding: 125px 0; }
+
+.secao-introducao { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; margin-bottom: 55px; }
+
+.secao-introducao h2 { max-width: 700px; font-size: clamp(38px, 5vw, 65px); font-weight: 500; line-height: 1.08; letter-spacing: -3px; }
+
+.secao-introducao h2 span { color: var(--verde-claro); }
+
+.secao-introducao > p { max-width: 360px; color: var(--cinza); font-family: var(--fonte-secundaria); font-size: 14px; line-height: 1.9; }
+
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+
+.preloader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--verde-escuro); color: var(--branco); }
+
+.preloader-conteudo { width: min(420px, calc(100% - 50px)); }
+
+.preloader-logo { display: inline-block; margin-bottom: 80px; font-size: 25px; font-weight: 800; letter-spacing: -1.5px; }
+
+.preloader-logo span { color: #9eb59d; }
+
+.preloader-texto { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; font-family: var(--fonte-secundaria); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+
+.preloader-carregando { font-size: 12px; }
+
+.preloader-barra { width: 100%; height: 3px; overflow: hidden; background: rgba(255,255,255,.2); }
+
+.preloader-linha { display: block; width: 100%; height: 100%; background: var(--branco); transform: scaleX(0); transform-origin: left center; }
+
+.preloader-conteudo > p { margin-top: 20px; color: rgba(255,255,255,.55); font-family: var(--fonte-secundaria); font-size: 11px; }
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero { position: relative; width: 100%; min-height: 780px; height: 100svh; max-height: 1050px; overflow: hidden; background: var(--verde-escuro); color: var(--branco); }
+
+.fundos { position: absolute; inset: 0; z-index: 0; background-image: url("img/cristo.jpg"); background-position: center; background-size: cover; transform: scale(1); will-change: transform, opacity; }
+
+.hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5,15,10,.72) 0%, rgba(5,15,10,.38) 45%, rgba(5,15,10,.08) 100%), linear-gradient(0deg, rgba(5,15,10,.75) 0%, transparent 45%, rgba(5,15,10,.28) 100%); pointer-events: none; }
+
+.linha-topo { position: absolute; top: 0; left: 0; z-index: 100; width: 100%; height: 3px; overflow: hidden; background: rgba(255,255,255,.25); }
+
+#progressoHero { display: block; width: 0%; height: 100%; background: var(--branco); }
+
+.hero-header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 38px 65px; }
+
+.logo { color: var(--branco); font-size: 23px; font-weight: 800; letter-spacing: -1.5px; }
+
+.logo span { color: #a9c3a5; }
+
+.menu { display: flex; align-items: center; gap: 38px; }
+
+.menu a { color: rgba(255,255,255,.85); font-family: var(--fonte-secundaria); font-size: 11px; font-weight: 600; transition: color .3s ease; }
+
+.menu a:hover { color: #b9d1b4; }
+
+.menu .menu-contato { padding: 13px 20px; border: 1px solid rgba(255,255,255,.5); transition: background .3s ease, color .3s ease; }
+
+.menu .menu-contato:hover { background: var(--branco); color: var(--verde-escuro); }
+
+.menu-toggle { display: none; }
+
+.hero-conteudo { position: relative; z-index: 5; display: flex; align-items: center; width: 100%; height: calc(100% - 230px); padding: 0 10%; }
+
+.texto { width: min(650px, 100%); }
+
+.hero-etiqueta { display: inline-block; margin-bottom: 28px; color: rgba(255,255,255,.8); font-family: var(--fonte-secundaria); font-size: 10px; font-weight: 700; letter-spacing: 3px; }
+
+.hero-conteudo h1 { max-width: 720px; margin-bottom: 24px; font-size: clamp(55px, 8vw, 105px); font-weight: 500; line-height: .98; letter-spacing: -6px; }
+
+.hero-conteudo p { max-width: 460px; color: rgba(255,255,255,.8); font-family: var(--fonte-secundaria); font-size: 14px; line-height: 1.9; }
+
+.hero-acoes { display: flex; align-items: center; gap: 22px; margin-top: 38px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 35px; min-height: 55px; padding: 0 25px; background: var(--branco); color: var(--verde-escuro); font-family: var(--fonte-secundaria); font-size: 11px; font-weight: 800; transition: background .3s ease, color .3s ease, transform .3s ease; }
+
+.botao:hover { background: #c9d8c5; color: var(--verde-escuro); transform: translateY(-3px); }
+
+.botao span { font-size: 17px; }
+
+.favorito { display: flex; align-items: center; justify-content: center; width: 53px; height: 53px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; background: transparent; color: var(--branco); cursor: pointer; transition: background .3s ease, color .3s ease; }
+
+.favorito span { font-size: 25px; line-height: 1; }
+
+.favorito:hover, .favorito.ativo { background: var(--branco); color: #bd5a5a; }
+
+.hero-rodape { position: absolute; right: 65px; bottom: 45px; left: 65px; z-index: 10; display: flex; justify-content: flex-end; }
+
+.hero-cards { display: flex; align-items: flex-end; gap: 12px; }
+
+.hero-card { position: relative; width: 145px; height: 105px; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.25); background: var(--verde-escuro); color: var(--branco); text-align: left; cursor: pointer; opacity: .68; transition: width .45s ease, height .45s ease, opacity .35s ease, border-color .35s ease; }
+
+.hero-card img { position: absolute; inset: 0; z-index: 0; transition: transform .5s ease; }
+
+.hero-card::after { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0,0,0,.75), transparent 80%); content: ""; }
+
+.hero-card span, .hero-card strong { position: absolute; z-index: 2; left: 12px; }
+
+.hero-card span { top: 12px; font-size: 9px; font-weight: 700; }
+
+.hero-card strong { right: 8px; bottom: 12px; font-size: 10px; font-weight: 700; line-height: 1.3; }
+
+.hero-card:hover { opacity: 1; }
+
+.hero-card:hover img { transform: scale(1.04); }
+
+.hero-card.ativo { width: 175px; height: 125px; border-color: var(--branco); opacity: 1; }
+.hero-conteudo .texto { max-width: 650px; }
+.hero-conteudo #titulo { margin-bottom: 18px; }
+.hero-conteudo #desc { max-width: 520px; margin-top: 12px; font-size: 16px; line-height: 1.8; color: rgba(255,255,255,.85); }
+/* CARDS DA HERO */
+.hero-cards { position: absolute; right: 5%; bottom: 35px; left: auto; width: min(700px, 90%); display: flex; justify-content: flex-end; gap: 10px; z-index: 5; }
+.hero-card { flex: 1 1 0; min-width: 0; width: auto; max-width: none; overflow: hidden; }
+.hero-card img { width: 100%; height: 100%; object-fit: cover; }
+.hero-card strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* FUNDOS DA HERO */
+.fundos { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; }
+.hero-fundo { position: absolute; inset: 0; width: 100%; height: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0; transform: scale(1.04); transition: transform 6s ease; }
+.hero-fundo[style*="opacity: 1"] { transform: scale(1); }
+.hero-overlay { position: absolute; inset: 0; z-index: 1; }
+.hero-header, .hero-conteudo, .hero-rodape { position: relative; z-index: 2; }
+.hero-cards { position: relative; z-index: 3; }
+
+/* =========================================================
+   SOBRE O ROTA BRASIL
+========================================================= */
+
+.sobre { background: var(--verde-escuro); }
+
+.sobre-conteudo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 100px; }
+
+.sobre-texto { max-width: 590px; }
+
+.sobre-etiqueta { display: block; margin-bottom: 24px; color: var(--areia-clara); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+
+.sobre-texto h2 { color: var(--branco); margin-bottom: 30px; font-size: clamp(42px, 5vw, 67px); font-weight: 500; line-height: 1.08; letter-spacing: -3px; }
+
+.sobre-texto h2 span { color: var(--cinza); }
+
+.sobre-texto p { margin-bottom: 18px; color: var(--cinza); font-family: var(--fonte-secundaria); font-size: 14px; line-height: 2; }
+
+.link-seta { display: inline-flex; align-items: center; gap: 25px; margin-top: 25px; padding-bottom: 10px; border-bottom: 1px solid var(--verde); color: var(--verde); font-size: 11px; font-weight: 800; }
+
+.link-seta span { font-size: 17px; transition: transform .3s ease; }
+
+.link-seta:hover span { transform: translate(4px, -4px); }
+
+.sobre-imagens { position: relative; min-height: 480px; }
+
+.sobre-imagem-principal { width: 100%; height: 430px; margin-left: auto; overflow: hidden; border-radius: 4px; }
+
+.sobre-imagem-principal img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+
+.sobre-imagem-principal:hover img { transform: scale(1.035); }
+
+.sobre-equipe { position: absolute; bottom: -10px; left: -25px; width: 260px; height: 160px; overflow: hidden; border: 7px solid var(--areia-clara); border-radius: 4px; background: var(--areia); }
+
+.sobre-equipe img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+
+@media (max-width: 768px) { .sobre-imagens { min-height: 360px; } .sobre-imagem-principal { height: 320px; } .sobre-equipe { width: 180px; height: 115px; left: -10px; bottom: -5px; border-width: 5px; } }
+
+.sobre-legenda { position: absolute; right: 0; bottom: 0; color: var(--cinza); font-size: 8px; font-weight: 800; letter-spacing: 1.5px; }
+
+
+/* =========================================================
+   DESTINOS
+========================================================= */
+
+.destinos { background: #eeebe3; }
+
+.destinos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px 22px; }
+
+.destino-card { position: relative; display: block; min-width: 0; background: var(--branco); }
+
+.destino-card-grande { grid-column: span 2; }
+
+.destino-imagem { height: 290px; overflow: hidden; background: #d8d5cc; }
+
+.destino-card-grande .destino-imagem { height: 390px; }
+
+.destino-imagem img { transition: transform .55s ease; }
+
+.destino-card:hover .destino-imagem img { transform: scale(1.045); }
+
+.destino-info { padding: 24px 25px 28px; }
+
+.destino-info > span { color: var(--verde-claro); font-size: 9px; font-weight: 800; letter-spacing: 1.7px; }
+
+.destino-info h3 { margin: 12px 0 8px; font-size: 24px; font-weight: 600; letter-spacing: -.8px; }
+
+.destino-info p { color: var(--cinza); font-family: var(--fonte-secundaria); font-size: 12px; line-height: 1.7; }
+
+.destino-seta { position: absolute; top: 22px; right: 22px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--branco); color: var(--verde-escuro); font-size: 17px; transition: background .3s ease, color .3s ease; }
+
+.destino-card:hover .destino-seta { background: var(--verde); color: var(--branco); }
+
+
+/* =========================================================
+   BANNER DE EXPERIÊNCIAS
+========================================================= */
+
+.experiencias-banner { position: relative; display: flex; align-items: center; min-height: 650px; overflow: hidden; background: var(--verde-escuro); color: var(--branco); }
+
+.experiencias-banner-fundo, .contato-fundo { position: absolute; inset: 0; }
+
+.experiencias-banner-fundo img, .contato-fundo img { width: 100%; height: 100%; object-fit: cover; }
+
+.experiencias-banner-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,19,13,.83), rgba(8,19,13,.35) 75%, rgba(8,19,13,.15)); }
+
+.experiencias-banner-conteudo { position: relative; z-index: 2; padding-top: 50px; padding-bottom: 50px; }
+
+.experiencias-banner .secao-etiqueta { color: #c3d6bd; }
+
+.experiencias-banner h2 { max-width: 750px; margin-bottom: 25px; font-size: clamp(45px, 6.5vw, 82px); font-weight: 500; line-height: 1.05; letter-spacing: -4px; }
+
+.experiencias-banner h2 span { color: #c1d4bd; }
+
+.experiencias-banner p { max-width: 470px; margin-bottom: 35px; color: rgba(255,255,255,.8); font-family: var(--fonte-secundaria); font-size: 14px; line-height: 1.9; }
+
+.botao-claro { background: var(--branco); color: var(--verde-escuro); }
+
+
+/* =========================================================
+   VIAJANTES
+========================================================= */
+
+.viajantes { background: var(--areia-clara); }
+
+.viajantes-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+
+.viajante-card { height: 330px; overflow: hidden; background: #ddd8ce; }
+
+.viajante-card:nth-child(even) { margin-top: 45px; }
+
+.viajante-card img { transition: transform .6s ease; }
+
+.viajante-card:hover img { transform: scale(1.035); }
+
+
+/* =========================================================
+   TIPOS DE EXPERIÊNCIAS
+========================================================= */
+
+.tipos-experiencias { background: #eeebe3; }
+
+.experiencias-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+
+.experiencia-card { background: var(--branco); }
+
+.experiencia-imagem { height: 290px; overflow: hidden; background: #d8d5cc; }
+
+.experiencia-imagem img { transition: transform .55s ease; }
+
+.experiencia-card:hover .experiencia-imagem img { transform: scale(1.035); }
+
+.experiencia-conteudo { padding: 28px; }
+
+.experiencia-conteudo > span { color: var(--verde-claro); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+
+.experiencia-conteudo h3 { margin: 15px 0 12px; font-size: 23px; font-weight: 600; letter-spacing: -.7px; }
+
+.experiencia-conteudo p { min-height: 65px; color: var(--cinza); font-family: var(--fonte-secundaria); font-size: 12px; line-height: 1.8; }
+
+.experiencia-conteudo a { display: inline-block; margin-top: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--verde); color: var(--verde); font-size: 10px; font-weight: 800; }
+
+
+/* =========================================================
+   DEPOIMENTOS
+========================================================= */
+
+.depoimentos { background: var(--areia-clara); }
+
+.depoimentos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.depoimento-card { display: flex; flex-direction: column; min-height: 245px; padding: 30px; border: 1px solid var(--linha); background: rgba(255,255,255,.35); }
+
+.depoimento-estrelas { margin-bottom: 25px; color: #a17c42; font-size: 13px; letter-spacing: 3px; }
+
+.depoimento-card > p { flex: 1; color: #555c54; font-family: var(--fonte-secundaria); font-size: 13px; line-height: 1.9; }
+
+.depoimento-autor { display: flex; flex-direction: column; gap: 5px; margin-top: 25px; }
+
+.depoimento-autor strong { font-size: 12px; font-weight: 800; }
+
+.depoimento-autor span { color: var(--cinza); font-size: 10px; }
+
+.depoimentos-observacao { margin-top: 25px; color: var(--cinza); font-size: 10px; }
+
+
+/* =========================================================
+   CONTATO / SUA PRÓXIMA VIAGEM
+========================================================= */
+
+.contato { position: relative; display: flex; align-items: center; min-height: 650px; overflow: hidden; background: var(--verde-escuro); color: var(--branco); }
+
+.contato-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,19,13,.82), rgba(8,19,13,.38) 75%, rgba(8,19,13,.2)); }
+
+.contato-conteudo { position: relative; z-index: 2; padding-top: 80px; padding-bottom: 80px; }
+
+.contato .secao-etiqueta { color: #c1d4bd; }
+
+.contato h2 { max-width: 780px; margin-bottom: 25px; font-size: clamp(45px, 6.5vw, 82px); font-weight: 500; line-height: 1.05; letter-spacing: -4px; }
+
+.contato h2 span { color: #c1d4bd; }
+
+.contato p { max-width: 480px; margin-bottom: 35px; color: rgba(255,255,255,.8); font-family: var(--fonte-secundaria); font-size: 14px; line-height: 1.9; }
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer { padding: 80px 0 30px; background: var(--verde-escuro); color: var(--branco); }
+
+.footer-principal { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 75px; }
+
+.footer-marca .logo { display: inline-block; margin-bottom: 20px; }
+
+.footer-marca p { max-width: 240px; color: rgba(255,255,255,.55); font-family: var(--fonte-secundaria); font-size: 12px; line-height: 1.8; }
+
+.footer-coluna { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; }
+
+.footer-coluna > span { margin-bottom: 8px; color: #a8c0a2; font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+
+.footer-coluna a { color: rgba(255,255,255,.65); font-family: var(--fonte-secundaria); font-size: 11px; transition: color .3s ease; }
+
+.footer-coluna a:hover { color: var(--branco); }
+
+.footer-inferior { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,.15); }
+
+.footer-inferior p { color: rgba(255,255,255,.5); font-family: var(--fonte-secundaria); font-size: 10px; }
+
+.footer-inferior p:last-child { margin-left: auto; text-align: right; }
+
+.footer-inferior p a { color: #c1d4bd; transition: color .3s ease; }
+
+.footer-inferior p a:hover { color: violet; }
+
+@media (max-width: 600px) { .footer-inferior { flex-direction: column; align-items: flex-start; gap: 12px; } .footer-inferior p:last-child { margin-left: 0; text-align: left; } }
+
+.voltar-topo { border: 0; background: transparent; color: var(--branco); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; cursor: pointer; transition: color .3s ease; }
+
+.voltar-topo:hover { color: #a8c0a2; }
+
+
+/* =========================================================
+   RESPONSIVIDADE — TABLETS
+========================================================= */
+
+@media (max-width: 1050px) {
+  .container { width: calc(100% - 70px); }
+  .hero-header { padding: 30px 35px; }
+  .hero-rodape { right: 35px; left: 35px; }
+  .hero-card { width: 120px; height: 95px; }
+  .hero-card.ativo { width: 145px; height: 110px; }
+  .sobre-conteudo { gap: 50px; }
+  .sobre-imagens { min-height: 430px; }
+  .sobre-imagem-principal { height: 390px; }
+  .sobre-equipe { width: 155px; height: 155px; }
+  .destinos-grid { grid-template-columns: repeat(2, 1fr); }
+  .destino-card-grande { grid-column: span 2; }
+  .viajante-card { height: 260px; }
+  .footer-principal { gap: 30px; }
+}
+
+@media (max-width: 760px) {
+  .container { width: calc(100% - 40px); }
+  .section { padding: 85px 0; }
+  .secao-cabecalho { margin-bottom: 45px; }
+  .secao-introducao { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 35px; }
+  .secao-introducao h2 { font-size: clamp(38px, 9vw, 55px); letter-spacing: -2px; }
+  .secao-introducao > p { max-width: 100%; }
+  .hero { min-height: 750px; height: 100svh; max-height: 950px; }
+  .hero-header { padding: 27px 22px; }
+  .logo { font-size: 21px; }
+  .menu-toggle { position: relative; z-index: 30; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.5); background: transparent; cursor: pointer; }
+  .menu-toggle span { display: block; width: 17px; height: 1px; margin: 0 auto; background: var(--branco); transition: transform .3s ease; }
+  .menu-toggle.ativo span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-toggle.ativo span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .menu { position: absolute; top: 85px; right: 20px; left: 20px; z-index: 20; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 22px; background: var(--verde-escuro); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s ease, visibility .3s ease, transform .3s ease; }
+  .menu.ativo { opacity: 1; visibility: visible; transform: translateY(0); }
+  .menu a { padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .menu .menu-contato { margin: 12px 0; padding: 14px; border: 1px solid rgba(255,255,255,.35); text-align: center; }
+  .hero-conteudo { height: calc(100% - 240px); padding: 0 25px; }
+  .hero-conteudo h1 { font-size: clamp(50px, 12vw, 75px); letter-spacing: -3px; }
+  .hero-conteudo p { max-width: 400px; font-size: 12px; }
+  .hero-rodape { right: 20px; bottom: 28px; left: 20px; overflow-x: auto; justify-content: flex-start; padding-bottom: 5px; }
+  .hero-cards { width: max-content; gap: 9px; }
+  .hero-card { flex: 0 0 115px; width: 115px; height: 90px; }
+  .hero-card.ativo { flex-basis: 135px; width: 135px; height: 105px; }
+  .hero-card strong { font-size: 9px; }
+  .sobre-conteudo { grid-template-columns: 1fr; gap: 45px; }
+  .sobre-texto h2 { font-size: clamp(42px, 10vw, 60px); letter-spacing: -2px; }
+  .sobre-imagens { min-height: 420px; }
+  .sobre-imagem-principal { width: 85%; height: 380px; }
+  .sobre-equipe { width: 145px; height: 145px; }
+  .sobre-legenda { font-size: 7px; }
+  .destinos-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+  .destino-card-grande { grid-column: span 2; }
+  .destino-imagem { height: 210px; }
+  .destino-card-grande .destino-imagem { height: 280px; }
+  .destino-info { padding: 18px 15px 20px; }
+  .destino-info h3 { font-size: 18px; }
+  .destino-info p { font-size: 10px; }
+  .destino-info > span { font-size: 8px; }
+  .destino-seta { top: 12px; right: 12px; width: 32px; height: 32px; }
+  .experiencias-banner, .contato { min-height: 570px; }
+  .experiencias-banner h2, .contato h2 { font-size: clamp(43px, 10vw, 65px); letter-spacing: -2.5px; }
+  .viajantes-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .viajante-card { height: 220px; }
+  .viajante-card:nth-child(even) { margin-top: 0; }
+  .viajante-card:nth-child(2), .viajante-card:nth-child(5) { margin-top: 25px; }
+  .experiencias-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+  .experiencia-card:last-child { grid-column: span 2; }
+  .experiencia-imagem { height: 220px; }
+  .experiencia-conteudo { padding: 20px; }
+  .experiencia-conteudo h3 { font-size: 19px; }
+  .experiencia-conteudo p { font-size: 11px; }
+  .depoimentos-grid { grid-template-columns: 1fr 1fr; }
+  .depoimento-card { min-height: 230px; padding: 22px; }
+  .footer-principal { grid-template-columns: 1fr 1fr; gap: 45px 25px; }
+  .footer-marca { grid-column: span 2; }
+  .footer-inferior { flex-wrap: wrap; gap: 18px; }
+}
+
+@media (max-width: 480px) {
+  .container { width: calc(100% - 36px); }
+  .hero { min-height: 720px; }
+  .hero-header { padding: 23px 18px; }
+  .hero-conteudo { height: calc(100% - 235px); padding: 0 22px; }
+  .hero-conteudo h1 { font-size: 49px; }
+  .hero-conteudo p { max-width: 310px; font-size: 11px; }
+  .hero-etiqueta { font-size: 9px; }
+  .hero-rodape { right: 15px; left: 15px; bottom: 22px; }
+  .hero-card { flex-basis: 105px; width: 105px; height: 85px; }
+  .hero-card.ativo { flex-basis: 125px; width: 125px; height: 100px; }
+  .hero-card strong { font-size: 8px; }
+  .sobre-imagens { min-height: 350px; }
+  .sobre-imagem-principal { height: 320px; }
+  .sobre-equipe { width: 125px; height: 125px; border-width: 6px; }
+  .sobre-legenda { font-size: 6px; }
+  .destinos-grid { grid-template-columns: 1fr; }
+  .destino-card-grande { grid-column: auto; }
+  .destino-imagem, .destino-card-grande .destino-imagem { height: 250px; }
+  .destino-info h3 { font-size: 21px; }
+  .destino-info p { font-size: 11px; }
+  .viajantes-grid { grid-template-columns: repeat(2, 1fr); }
+  .viajante-card { height: 230px; }
+  .viajante-card:nth-child(even) { margin-top: 20px; }
+  .viajante-card:last-child { display: none; }
+  .experiencias-grid { grid-template-columns: 1fr; }
+  .experiencia-card:last-child { grid-column: auto; }
+  .experiencia-imagem { height: 250px; }
+  .depoimentos-grid { grid-template-columns: 1fr; }
+  .depoimento-card { min-height: 210px; }
+  .footer-principal { grid-template-columns: 1fr 1fr; gap: 35px 15px; }
+  .footer-coluna { gap: 14px; }
+  .footer-inferior { flex-direction: column; align-items: flex-start; }
+  .preloader-logo { margin-bottom: 65px; }
+}
+
+
+/* =========================================================
+   ACESSIBILIDADE E PREFERÊNCIAS DE MOVIMENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

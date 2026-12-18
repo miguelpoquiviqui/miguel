@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rota Brasil — descubra destinos incríveis, explore paisagens extraordinárias e viva experiências inesquecíveis pelo Brasil.">
+  <meta name="theme-color" content="#101b16">
+  <title>Rota Brasil — Descubra o Brasil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/tourism.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- PRELOADER -->
+  <div class="preloader" aria-label="Carregando o Rota Brasil">
+    <div class="preloader-conteudo">
+      <a href="#hero" class="preloader-logo">
+        ROTA<span>BRASIL.</span>
+      </a>
+      <div class="preloader-texto">
+        <span>PREPARANDO SUA PRÓXIMA VIAGEM</span>
+        <span class="preloader-carregando">0%</span>
+      </div>
+      <div class="preloader-barra">
+        <span class="preloader-linha"></span>
+      </div>
+      <p>O Brasil espera por você.</p>
+    </div>
+  </div>
+
+  <!-- HERO / INÍCIO -->
+  <section class="hero" id="hero">
+    <!-- Fundo dos destinos -->
+    <div class="fundos" id="fundos"></div>
+    <!-- Sobreposição do fundo -->
+    <div class="hero-overlay"></div>
+    <!-- Barra de progresso superior -->
+    <div class="linha-topo" id="linhaTopo">
+      <span id="progressoHero"></span>
+    </div>
+
+    <header class="hero-header">
+      <a href="#hero" class="logo">
+        ROTA<span>BRASIL.</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="pages/sobre/sobre.html">Sobre</a>
+        <a href="pages/destinos/destinos.html">Destinos</a>
+        <a href="pages/experiencias/experiencias.html">Experiências</a>
+        <a href="pages/viajantes/viajantes.html">Viajantes</a>
+        <a href="#contato" class="menu-contato">Planeje sua viagem</a>
+      </nav>
+
+    </header>
+
+    <!-- Conteúdo principal -->
+    <div class="hero-conteudo">
+      <div class="texto" id="texto">
+        <span class="hero-etiqueta">EXPLORE O BRASIL</span>
+        <h1 id="titulo">
+          Cristo Redentor
+        </h1>
+        <p id="desc">
+          Descubra paisagens incríveis e viva experiências inesquecíveis em um dos destinos mais especiais do Brasil.
+        </p>
+        <div class="hero-acoes">
+          <a href="pages/destinos/destinos.html" class="botao">
+            Explorar destinos
+            <span>↗</span>
+          </a>
+          <button class="favorito" aria-label="Adicionar aos favoritos" aria-pressed="false">
+            <span>♡</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards dos destinos -->
+    <div class="hero-rodape">
+      <div class="hero-cards" id="cards">
+
+        <button class="hero-card" data-local="Rio de Janeiro, RJ"
+          data-descricao="Entre o mar e as montanhas, descubra paisagens icônicas, praias incríveis e a energia única da Cidade Maravilhosa.">
+          <img src="img/cristo.jpg" alt="Cristo Redentor no Rio de Janeiro">
+          <span>01</span>
+          <strong>Rio de Janeiro</strong>
+        </button>
+
+        <button class="hero-card" data-local="Foz do Iguaçu, PR"
+          data-descricao="Contemple a grandiosidade das Cataratas do Iguaçu, uma das paisagens naturais mais impressionantes do planeta.">
+          <img src="img/iguacu.jpg" alt="Cataratas do Iguaçu">
+          <span>02</span>
+          <strong>Cataratas do Iguaçu</strong>
+        </button>
+
+        <button class="hero-card" data-local="Maranhão, MA"
+          data-descricao="Explore dunas de areia branca e lagoas cristalinas em um cenário natural que parece ter saído de outro mundo.">
+          <img src="img/lencois.jpg" alt="Lençóis Maranhenses">
+          <span>03</span>
+          <strong>Lençóis Maranhenses</strong>
+        </button>
+
+        <button class="hero-card" data-local="Fernando de Noronha, PE"
+          data-descricao="Descubra águas transparentes, praias paradisíacas e uma vida marinha extraordinária em um verdadeiro refúgio tropical.">
+          <img src="img/noronha.jpg" alt="Fernando de Noronha">
+          <span>04</span>
+          <strong>Fernando de Noronha</strong>
+        </button>
+
+        <button class="hero-card" data-local="Ouro Preto, MG"
+          data-descricao="Viaje pela história brasileira entre ruas de pedra, igrejas barrocas e construções que preservam a riqueza do período colonial.">
+          <img src="img/ouro.jpg" alt="Centro histórico de Ouro Preto">
+          <span>05</span>
+          <strong>Ouro Preto</strong>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION - SOBRE -->
+  <section class="sobre section" id="sobre">
+    <div class="container">
+
+      <div class="sobre-conteudo">
+        <div class="sobre-texto">
+
+          <span class="sobre-etiqueta">NOSSA ESSÊNCIA</span>
+          <h2>O Brasil é muito maior do que você <span>imagina.</span></h2>
+          <p class="texto-revelar">O Rota Brasil nasceu com o propósito de conectar pessoas a lugares extraordinários. Acreditamos que viajar é descobrir novas culturas, conhecer histórias e criar lembranças que permanecem para sempre.</p>
+          <p class="texto-revelar">Queremos mostrar a diversidade do nosso país e inspirar você a explorar cada canto dessa terra incrível. </p>
+          <a href="#destinos" class="link-seta">Conheça nossos destinos <span>↗</span></a>
+
+        </div>
+
+        <div class="sobre-imagens">
+          <div class="sobre-imagem-principal">
+            <img src="img/anuncio.png" alt="Paisagem brasileira">
+          </div>
+          <div class="sobre-equipe">
+            <img src="img/bus.png" alt="Equipe do Rota Brasil">
+          </div>
+          <span class="sobre-legenda">
+            Imagens meramente ilustrativas.
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECTION - EXPLORE -->
+  <section class="destinos section" id="destinos">
+
+    <div class="container">
+
+      <div class="secao-introducao">
+        <div>
+          <span class="secao-etiqueta">DESTINOS MAIS PROCURADOS</span>
+          <h2>Encontre seu próximo <span>destino.</span></h2>
+        </div>
+        <p>De paisagens naturais a cidades históricas, descubra lugares que revelam toda a beleza e diversidade do Brasil.</p>
+      </div>
+
+      <div class="destinos-grid">
+        <a href="#contato" class="destino-card destino-card-grande">
+          <div class="destino-imagem">
+            <img src="img/cristo.jpg" alt="Cristo Redentor no Rio de Janeiro" loading="lazy">
+          </div>
+
+          <div class="destino-info">
+            <span>RIO DE JANEIRO / RJ</span>
+            <h3>Rio de Janeiro</h3>
+            <p>Entre montanhas, praias e paisagens inesquecíveis.</p>
+          </div>
+          <span class="destino-seta">↗</span>
+        </a>
+
+        <a href="#contato" class="destino-card">
+          <div class="destino-imagem">
+            <img src="img/iguacu.jpg" alt="Cataratas do Iguaçu" loading="lazy">
+          </div>
+          <div class="destino-info">
+            <span>FOZ DO IGUAÇU / PR</span>
+            <h3>Cataratas do Iguaçu</h3>
+            <p>A grandiosidade da natureza em cada detalhe.</p>
+          </div>
+          <span class="destino-seta">↗</span>
+        </a>
+
+        <a href="#contato" class="destino-card">
+          <div class="destino-imagem">
+            <img src="img/lencois.jpg" alt="Lençóis Maranhenses" loading="lazy">
+          </div>
+          <div class="destino-info">
+            <span>MARANHÃO / MA</span>
+            <h3>Lençóis Maranhenses</h3>
+            <p>Dunas e lagoas que formam um cenário único.</p>
+          </div>
+          <span class="destino-seta">↗</span>
+        </a>
+
+        <a href="#contato" class="destino-card">
+          <div class="destino-imagem">
+            <img src="img/noronha.jpg" alt="Fernando de Noronha" loading="lazy">
+          </div>
+          <div class="destino-info">
+            <span>PERNAMBUCO / PE</span>
+            <h3>Fernando de Noronha</h3>
+            <p>Um paraíso de águas cristalinas e natureza preservada.</p>
+          </div>
+          <span class="destino-seta">↗</span>
+        </a>
+
+        <a href="#contato" class="destino-card">
+          <div class="destino-imagem">
+            <img src="img/ouro.jpg" alt="Ouro Preto em Minas Gerais" loading="lazy">
+          </div>
+          <div class="destino-info">
+            <span>MINAS GERAIS / MG</span>
+            <h3>Ouro Preto</h3>
+            <p>História, arquitetura e cultura em cada rua.</p>
+          </div>
+          <span class="destino-seta">↗</span>
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECTION - EXPERIÊNCIAS -->
+  <section class="experiencias-banner" id="experiencias">
+
+    <div class="experiencias-banner-fundo">
+      <img src="img/salvador.jpg" alt="Paisagem natural brasileira" loading="lazy">
+    </div>
+
+    <div class="experiencias-banner-overlay"></div>
+    <div class="container experiencias-banner-conteudo">
+      <h2>Mais do que conhecer lugares. <span>Viva histórias.</span></h2>
+      <p>Cada viagem é uma oportunidade de sentir, descobrir e experimentar o melhor que o Brasil tem a oferecer.</p>
+      <a href="pages/experiencias/experiencias.html" class="botao botao-claro">Descubra experiências <span>↗</span></a>
+    </div>
+
+  </section>
+
+
+  <!-- SECTION - COMUNIDADE -->
+  <section class="viajantes section" id="viajantes">
+
+    <div class="container">
+
+      <div class="secao-introducao">
+
+        <div>
+          <span class="secao-etiqueta">VIAJANTES PELO BRASIL</span>
+          <h2>Histórias que merecem ser <span>compartilhadas.</span></h2>
+        </div>
+        <p>Pessoas, experiências e momentos especiais que mostram o Brasil de diferentes perspectivas.</p>
+
+      </div>
+
+      <div class="viajantes-grid">
+
+        <div class="viajante-card">
+          <img src="img/viajantes1.jpg" alt="Viajante explorando o Brasil" loading="lazy">
+        </div>
+        <div class="viajante-card">
+          <img src="img/viajantes2.jpg" alt="Experiência de viagem" loading="lazy">
+        </div>
+        <div class="viajante-card">
+          <img src="img/viajantes3.jpg" alt="Paisagem durante uma viagem" loading="lazy">
+        </div>
+        <div class="viajante-card">
+          <img src="img/viajantes4.jpg" alt="Viajante em destino brasileiro" loading="lazy">
+        </div>
+        <div class="viajante-card">
+          <img src="img/viajantes5.jpg" alt="Momento especial de viagem" loading="lazy">
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECTION - TIPOS DE EXPERIÊNCIAS -->
+  <section class="tipos-experiencias section" id="tipos-experiencias">
+
+    <div class="container">
+
+      <div class="secao-introducao">
+        <div>
+          <span class="secao-etiqueta">ESCOLHA SUA EXPERIÊNCIA</span>
+          <h2>Existe um Brasil para <span>cada pessoa.</span></h2>
+        </div>
+
+        <p>Seja qual for seu estilo de viagem, existe uma experiência esperando por você.</p>
+      </div>
+
+      <div class="experiencias-grid">
+        <article class="experiencia-card">
+          <div class="experiencia-imagem">
+            <img src="img/chapada.jpg" alt="Natureza brasileira" loading="lazy">
+          </div>
+          <div class="experiencia-conteudo">
+            <span>01 / AVENTURA</span>
+            <h3>Natureza e aventura</h3>
+            <p>Explore trilhas, cachoeiras, montanhas e paisagens extraordinárias.</p>
+            <a href="#contato">Explorar experiência ↗</a>
+          </div>
+        </article>
+
+        <article class="experiencia-card">
+          <div class="experiencia-imagem">
+            <img src="img/salvador.jpg" alt="Cultura brasileira" loading="lazy">
+          </div>
+          <div class="experiencia-conteudo">
+            <span>02 / CULTURA</span>
+            <h3>Cultura e história</h3>
+            <p>Descubra tradições, gastronomia, arquitetura e histórias brasileiras.</p>
+            <a href="#contato">Explorar experiência ↗</a>
+          </div>
+        </article>
+
+        <article class="experiencia-card">
+          <div class="experiencia-imagem">
+            <img src="img/lencois.jpg" alt="Praia brasileira" loading="lazy">
+          </div>
+          <div class="experiencia-conteudo">
+            <span>03 / RELAXAMENTO</span>
+            <h3>Praias e descanso</h3>
+            <p>Desacelere e aproveite alguns dos cenários mais bonitos do país.</p>
+            <a href="#contato">Explorar experiência ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECTION - DEPOIMENTOS -->
+  <section class="depoimentos section" id="depoimentos">
+    <div class="container">
+
+      <div class="secao-introducao">
+        <div>
+          <span class="secao-etiqueta">QUEM JÁ VIAJOU</span>
+          <h2>Memórias que ficam para <span>sempre.</span></h2>
+        </div>
+        <p>Cada destino tem uma história. Conheça algumas experiências compartilhadas por nossos viajantes.
+        </p>
+      </div>
+
+      <div class="depoimentos-grid">
+
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas">★★★★★</div>
+          <p>"Uma experiência incrível! Conheci lugares que sempre estiveram na minha lista de sonhos."</p>
+          <div class="depoimento-autor">
+            <strong>Ana Martins</strong>
+            <span>Viajante</span>
+          </div>
+        </article>
+
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas">★★★★★</div>
+          <p>"O Brasil tem lugares impressionantes. Foi uma viagem que com certeza quero repetir."</p>
+          <div class="depoimento-autor">
+            <strong>Rafael Costa</strong>
+            <span>Viajante</span>
+          </div>
+        </article>
+
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas">★★★★★</div>
+          <p>"Cada paisagem parecia uma pintura. Uma experiência que vou guardar com muito carinho."</p>
+          <div class="depoimento-autor">
+            <strong>Camila Lima</strong>
+            <span>Viajante</span>
+          </div>
+        </article>
+
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas">★★★★★</div>
+          <p>"Conhecer novas culturas e lugares fez dessa viagem uma das melhores da minha vida."</p>
+          <div class="depoimento-autor">
+            <strong>Bruno Ferreira</strong>
+            <span>Viajante</span>
+          </div>
+        </article>
+
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas">★★★★★</div>
+          <p>"Foi uma oportunidade de enxergar a beleza do nosso país de uma maneira diferente."</p>
+          <div class="depoimento-autor">
+            <strong>Juliana Santos</strong>
+            <span>Viajante</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="depoimentos-observacao">Depoimentos demonstrativos para apresentação do projeto.</p>
+
+    </div>
+
+  </section>
+
+  <!--  SECTION - SUA PRÓXIMA VIAGEM -->
+  <section class="contato" id="contato">
+
+    <div class="contato-fundo">
+      <img src="img/ouro.jpg" alt="Paisagem brasileira para inspirar sua próxima viagem" loading="lazy">
+    </div>
+
+    <div class="contato-overlay"></div>
+
+    <div class="container contato-conteudo">
+      <h2>Seu próximo destino começa com uma <span>escolha.</span></h2>
+      <p> Descubra novos lugares, planeje sua próxima aventura e encontre o destino perfeito para viver novas histórias.</p>
+      <a href="mailto:contato@rotabrasil.com.br" class="botao botao-claro">Comece a explorar <span>↗</span></a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-principal">
+
+        <div class="footer-marca">
+          <a href="#hero" class="logo">ROTA<span>BRASIL.</span></a>
+          <p>Descubra o Brasil. Viva experiências. Crie histórias.</p>
+        </div>
+
+        <div class="footer-coluna">
+          <span>EXPLORAR</span>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#destinos">Destinos</a>
+          <a href="#experiencias">Experiências</a>
+          <a href="#viajantes">Viajantes</a>
+        </div>
+
+        <div class="footer-coluna">
+          <span>CONTATO</span>
+          <a href="mailto:contato@rotabrasil.com.br">E-mail</a>
+          <a href="#contato">Planeje sua viagem</a>
+        </div>
+
+        <div class="footer-coluna">
+          <span>REDES SOCIAIS</span>
+          <a href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
+        </div>
+
+      </div>
+
+      <div class="footer-inferior">
+        <p>© <span data-ano></span> Rota Brasil. Todos os direitos reservados.</p>
+        <p>Site desenvolvido por <a href="https://miguelpoquiviqui.github.io/miguel/" target="_blank" rel="noopener noreferrer">Miguel Poquiviqui</a></p>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- BIBLIOTECAS E JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>
