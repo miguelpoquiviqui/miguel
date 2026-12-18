@@ -113,7 +113,24 @@
     </div>
   </header>
 
+  <!-- EFEITO LÍQUIDO SVG -->
+  <svg class="liquid-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="liquidDistortion" x="-60%" y="-60%" width="220%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="8" result="noise">
+          <animate attributeName="baseFrequency" values="0.025;0.055;0.018;0.065;0.025" dur="2.2s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="85" xChannelSelector="R" yChannelSelector="G">
+          <animate attributeName="scale" values="65;115;75;130;65" dur="2.8s" repeatCount="indefinite"/>
+        </feDisplacementMap>
+      </filter>
 
+      <mask id="liquidMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" mask-type="luminance">
+        <rect id="liquidMaskBackground" fill="black"/>
+        <circle id="liquidCircle" cx="50" cy="50" r="0" fill="white" filter="url(#liquidDistortion)"/>
+      </mask>
+    </defs>
+  </svg>
 <!-- ─── HERO / COMEÇO ─── -->
 <section class="comeco">
 
@@ -121,8 +138,9 @@
     <h1 class="comeco-title">PORTFÓLIO</h1>
   </div>
 
-  <div class="hero-foto">
-    <img src="imgs/miguel.png" alt="Miguel — Desenvolvedor Web">
+  <div class="hero-foto" id="heroReveal">
+    <img src="imgs/miguel.png" alt="Miguel — Desenvolvedor Web" class="hero-imagem-base">
+    <img src="imgs/miguel-capacete.png" alt="Miguel com capacete" class="hero-imagem-capacete">
   </div>
 
   <!-- Conteúdo inferior esquerdo -->
@@ -132,13 +150,6 @@
     <a class="cssbuttons-io" href="https://wa.me/5531982579306?text=Ol%C3%A1%21%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20melhor%20com%20voc%C3%AA" target="_blank" rel="noopener noreferrer">
       <span>Vamos conversar ↗</span>
     </a>
-  </div>
-
-  <!-- Conteúdo inferior direito -->
-  <div class="hero-detalhes">
-    <span class="hero-detalhes-titulo"> Com código limpo, atenção <br>aos detalhes e muita vontade de aprender.</span>
-    <span class="hero-status">
-      <span class="badge-dot"></span>Feito com Html, Css e Javascript.</span>
   </div>
 
 </section>
@@ -170,9 +181,7 @@
             <span class="skill-card"><span class="skill-card-ativo"></span>MySQL</span>
             <span class="skill-card"><span class="skill-card-ativo"></span>Elementos 3d</span>
             <span class="skill-card"><span class="skill-card-ativo"></span>WordPress/Elementor</span>
-            <span class="skill-card"><span class="skill-card-ativo"></span>WooCommerce</span>
             <span class="skill-card"><span class="skill-card-ativo"></span>REST APIs</span>
-            <span class="skill-card"><span class="skill-card-ativo"></span>Programação Mobile</span>
             <span class="skill-card"><span class="skill-card-ativo"></span>Gsap</span>
             <span class="skill-card"><span class="skill-card-ativo"></span>Docker</span>
             <span class="skill-card"><span class="skill-card-ativo"></span>Api Rest</span>
@@ -200,6 +209,16 @@
       <h2 class="section-title center">Projetos em <span class="highlight">Destaque</span></h2>
       <p class="section-sub center">Uma seleção dos trabalhos que mais me orgulho, cada um com um desafio diferente e uma solução pensada do zero.</p>
       <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-img-wrap"><img src="/imgs/rota-brasil.jpg" alt="Projeto institucional Rota Brasil" loading="lazy" /></div>
+          <div class="project-overlay">
+            <span class="project-tag">Institucional • UX/UI Design</span>
+            <h4>ROTA BRASIL — Turismo</h4>
+            <p>Website institucional desenvolvido com foco em UX/UI, apresentando destinos turísticos brasileiros por meio de uma interface moderna, navegação intuitiva e identidade visual que valoriza a experiência do usuário.</p>
+            <a href="projetos/turismo/index.html" class="btn-outline-sm" target="_blank" rel="noopener noreferrer">Ver projeto →</a>
+          </div>
+        </div>
 
         <div class="project-card">
           <div class="project-img-wrap"><img src="imgs/Volt.png" alt="Dashboard" loading="lazy" /></div>
@@ -246,40 +265,31 @@
         </div>
 
         <div class="project-card">
-          <div class="project-img-wrap"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1168&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Site clinica" loading="lazy" /></div>
+          <div class="project-img-wrap"><img src="imgs/tasckflow.jpg" alt="TaskFlow" loading="lazy" /></div>
           <div class="project-overlay">
-            <span class="project-tag">Front-end e Ferramentas Interativas</span>
-            <h4>FORGE — Visual Website Builder</h4>
-            <p>Editor visual de websites desenvolvido com Angular e TypeScript, permitindo criar, personalizar e organizar páginas em tempo real, com foco em interatividade e experiência do usuário.</p>
-            <a href="projetos/clinica/page/clinica.html" class="btn-outline-sm" target="_blank">Ver projeto →</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-img-wrap"><img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80" alt="API" loading="lazy" /></div>
-          <div class="project-overlay">
-            <span class="project-tag">Dev. Mobile e Experiência Digital</span>
-            <h4>PULSE — Personal Finance</h4>
-            <p>Aplicativo mobile de organização financeira pessoal, desenvolvido para acompanhar gastos, controlar receitas, definir metas e visualizar hábitos financeiros, com foco em praticidade e experiência mobile-first.</p>
-            <a href="projetos/login/login.html" class="btn-outline-sm" target="_blank">Ver projeto →</a>
+            <span class="project-tag">Desenvolvimento Back-end e Full Stack</span>
+            <h4>TASKFLOW — Geren. de Tarefas</h4>
+            <p>Aplicação web de gerenciamento de tarefas com cadastro, autenticação de usuários e operações CRUD. Desenvolvida com Node.js, Express, Handlebars e MongoDB Atlas.</p>
+            <a href="https://taskflow-hypl.onrender.com" class="btn-outline-sm" target="_blank" rel="noopener noreferrer">Ver projeto →</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <br><p class="section-sub center-2">Acesse o meu <a href="https://github.com" target="_blank">GitHub</a> para ver todos os meus Projetos.</p>
+  <br><p class="section-sub center-2">Acesse o meu <a href="https://github.com/miguelpoquiviqui" target="_blank">GitHub</a> para ver todos os meus Projetos.</p>
 
-  <!-- ─── CONTAGEM ─── -->
-  <section class="section-stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item"><span class="stat-suffix">+</span><span class="stat-number" data-target="10">0</span><p>Certificados Concluidos</p></div>
-        <div class="stat-item"><span class="stat-suffix">+</span><span class="stat-number stat-decimal" data-target="2">0</span><p>Anos de experiência</p></div>
-        <div class="stat-item"><span class="stat-suffix">+</span><span class="stat-number" data-target="13">0</span><p>Tecnologias dominadas</p></div>
-        <div class="stat-item"><span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span><p>Sites Responsivos</p></div>
-      </div>
+<!-- ─── ESPECIALIDADES ─── -->
+<section class="section-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><img src="imgs/versio.png" alt="Desenvolvimento Web" class="stat-icon"><h3>Desenvolvimento Web</h3><p>Criação de interfaces modernas e responsivas.</p></div>
+      <div class="stat-item"><img src="imgs/front.png" alt="Front-end" class="stat-icon"><h3>Front-end</h3><p>HTML, CSS, JavaScript e React.</p></div>
+      <div class="stat-item"><img src="imgs/back.png" alt="Back-end" class="stat-icon"><h3>Back-end</h3><p>Node.js, APIs e bancos de dados.</p></div>
+      <div class="stat-item"><img src="imgs/versio.png" alt="Versionamento" class="stat-icon"><h3>Versionamento</h3><p>Organização de projetos com Git e GitHub.</p></div>
     </div>
-  </section>
+  </div>
+</section>
+
 
 <!-- ─── CERTIFICADOS ─── -->
 <section id="certs" class="section-certs">
@@ -290,7 +300,7 @@
 
     <div class="certs-grid">
       <!-- CARD 1 -->
-      <div class="cert-card" data-cert="imgs/cert-6.jpg">
+      <div class="cert-card" data-cert="imgs/andamento.png" data-cert-modal="1">
         <div class="cert-icon-wrap">
           <img src="imgs/descomplica.png" width="24" height="24" alt="ícone">
         </div>
@@ -299,13 +309,12 @@
         <div class="cert-desc">Formação voltada aos fundamentos da computação e ao desenvolvimento de soluções tecnológicas, abordando programação, algoritmos, estruturas de dados, bancos de dados, engenharia de software e outras áreas da computação.</div>
         <div class="cert-meta">
           <span class="cert-date">2027</span>
-          <span class="cert-badge-red">X Não Íniciado</span>
+          <span class="cert-badge-red">Início previsto: 2027</span>
         </div>
       </div>
 
       <!-- CARD 2 -->
-      <div class="cert-card" data-cert="imgs/certif.jpg">
-        
+      <div class="cert-card" data-cert="imgs/andamento.png" data-cert-modal="1">
         <div class="cert-icon-wrap">
           <img src="imgs/proz.png" width="24" height="24" alt="ícone">
         </div>
@@ -319,7 +328,7 @@
       </div>
 
       <!-- CARD 3 -->
-      <div class="cert-card" data-cert="imgs/cert-curso-video.jpg">
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
         <div class="cert-icon-wrap">
           <img src="imgs/curso-em-video.png" width="24" height="24" alt="ícone">
         </div>
@@ -333,7 +342,7 @@
       </div>
 
       <!-- CARD 4 -->
-      <div class="cert-card" data-cert="imgs/cert-git.jpg">
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
         <div class="cert-icon-wrap">
           <img src="imgs/git.jpg" width="24" height="24" alt="ícone">
         </div>
@@ -347,12 +356,12 @@
       </div>
 
       <!-- CARD 5 -->
-      <div class="cert-card" data-cert="imgs/cert-4.jpg">
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
         <div class="cert-icon-wrap">
           <img src="imgs/js.png" width="24" height="24" alt="ícone">
         </div>
         <div class="cert-issuer">Matheus Battisti - Hora de Codar</div>
-        <div class="cert-title">Curso de JavaScript</div>
+        <div class="cert-title">JavaScript</div>
         <div class="cert-desc">Curso focado no desenvolvimento com JavaScript, explorando os principais fundamentos da linguagem e sua aplicação prática na criação de interfaces e funcionalidades interativas para a web.</div>
         <div class="cert-meta">
           <span class="cert-date">06 / 2026</span>
@@ -361,35 +370,7 @@
       </div>
 
       <!-- CARD 6 -->
-      <div class="cert-card" data-cert="imgs/cert-5.jpg">
-        <div class="cert-icon-wrap">
-          <img src="imgs/codecamp.jpg" width="24" height="24" alt="ícone">
-        </div>
-        <div class="cert-issuer">Freecodecamp</div>
-        <div class="cert-title">Certificação JavaScript</div>
-        <div class="cert-desc">Curso voltado ao desenvolvimento web com JavaScript, abordando desde os fundamentos da linguagem até conceitos práticos para criação de aplicações e páginas web interativas.</div>
-        <div class="cert-meta">
-          <span class="cert-date">08 / 2026</span>
-          <span class="cert-badge">✓ Concluído</span>
-        </div>
-      </div>
-
-      <!-- CARD 7 -->
-      <div class="cert-card" data-cert="imgs/cert-5.jpg">
-        <div class="cert-icon-wrap">
-          <img src="imgs/node.jpg" width="24" height="24" alt="ícone">
-        </div>
-        <div class="cert-issuer">Victor Lima - Ciência da Computação</div>
-        <div class="cert-title">Node.Js </div>
-        <div class="cert-desc">Curso voltado ao desenvolvimento de aplicações no back-end com Node.js, abordando os fundamentos da plataforma, criação de servidores, APIs e integração com diferentes recursos e serviços.</div>
-        <div class="cert-meta">
-          <span class="cert-date">08 / 2026</span>
-          <span class="cert-badge-red">X Não Íniciado</span>
-        </div>
-      </div>
-
-      <!-- CARD 8 -->
-      <div class="cert-card" data-cert="imgs/cert-5.jpg">
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
         <div class="cert-icon-wrap">
           <img src="imgs/react.jpg" width="24" height="24" alt="ícone">
         </div>
@@ -398,12 +379,40 @@
         <div class="cert-desc">Curso voltado ao desenvolvimento de interfaces modernas e interativas com React, abordando componentes, gerenciamento de estado, integração com APIs e boas práticas no desenvolvimento front-end.</div>
         <div class="cert-meta">
           <span class="cert-date">08 / 2026</span>
-          <span class="cert-badge-red">X Não Íniciado</span>
+          <span class="cert-badge">✓ Concluído</span>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
+        <div class="cert-icon-wrap">
+          <img src="imgs/node.jpg" width="24" height="24" alt="ícone">
+        </div>
+        <div class="cert-issuer">Victor Lima - Ciência da Computação</div>
+        <div class="cert-title">Node.Js</div>
+        <div class="cert-desc">Curso voltado ao desenvolvimento de aplicações no back-end com Node.js, abordando os fundamentos da plataforma, criação de servidores, APIs e integração com diferentes recursos e serviços.</div>
+        <div class="cert-meta">
+          <span class="cert-date">08 / 2026</span>
+          <span class="cert-badge">✓ Concluído</span>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
+        <div class="cert-icon-wrap">
+          <img src="imgs/office.jpg" width="24" height="24" alt="ícone">
+        </div>
+        <div class="cert-issuer">Pacote Office</div>
+        <div class="cert-title">Certificação Pacote Office</div>
+        <div class="cert-desc">Curso voltado ao desenvolvimento de habilidades em informática, abordando ferramentas do Pacote Office, como Word, Excel e PowerPoint, desde os fundamentos até aplicações práticas para atividades administrativas e profissionais.</div>
+        <div class="cert-meta">
+          <span class="cert-date">08 / 2026</span>
+          <span class="cert-badge">✓ Concluído</span>
         </div>
       </div>
 
       <!-- CARD 9 -->
-      <div class="cert-card" data-cert="imgs/cert-5.jpg">
+      <div class="cert-card" data-cert="imgs/cert-livre.png" data-cert-modal="2">
         <div class="cert-icon-wrap">
           <img src="imgs/bd.jpg" width="24" height="24" alt="ícone">
         </div>
@@ -412,7 +421,7 @@
         <div class="cert-desc">Curso voltado ao gerenciamento e manipulação de bancos de dados relacionais, abordando a linguagem SQL e sua aplicação prática com MySQL para criação, consulta e organização de dados.</div>
         <div class="cert-meta">
           <span class="cert-date">08 / 2026</span>
-          <span class="cert-badge-red">X Não Íniciado</span>
+          <span class="cert-badge-red">- Em Andamento</span>
         </div>
       </div>
 
@@ -420,46 +429,102 @@
   </div>
 </section>
 
-<!-- ─── X - CERTIFICADO ─── -->
+<!-- ─── MODAL 1 - FORMAÇÕES ─── -->
 <div class="cert-modal-overlay" id="certModal">
   <div class="cert-modal-box">
     <button class="cert-modal-close" id="certModalClose">✕</button>
-    <!-- A imagem aqui é preenchida automaticamente pelo JS, não mexa -->
-    <img src="" alt="Certificado" id="certModalImg" />
+    <img src="" alt="Certificado de formação" id="certModalImg" />
   </div>
 </div>
 
-<!-- ─── SCRIPT / CERTIFICADO ─── -->
+<!-- ─── MODAL 2 - CURSOS E CERTIFICADOS ─── -->
+<div class="cert-modal-overlay" id="certModalCursos">
+  <div class="cert-modal-box">
+    <button class="cert-modal-close" id="certModalCursosClose">✕</button>
+    <img src="" alt="Certificado de curso" id="certModalCursosImg" />
+  </div>
+</div>
+
+
+<!-- ─── SCRIPT / CERTIFICADOS ─── -->
 <script>
-  // Aguarda o HTML carregar completamente antes de executar
   document.addEventListener('DOMContentLoaded', () => {
 
-    const overlay  = document.getElementById('certModal');
-    const modalImg = document.getElementById('certModalImg');
-    const btnClose = document.getElementById('certModalClose');
+    const modalFormacao = document.getElementById('certModal');
+    const imgFormacao = document.getElementById('certModalImg');
+    const closeFormacao = document.getElementById('certModalClose');
 
-    // Seleciona todos os cards que têm data-cert e adiciona o clique
-    // Para adicionar um certificado: coloque data-cert="imgs/nome-do-arquivo.jpg" no card
+    const modalCursos = document.getElementById('certModalCursos');
+    const imgCursos = document.getElementById('certModalCursosImg');
+    const closeCursos = document.getElementById('certModalCursosClose');
+
+    // Seleciona os cards e identifica qual modal deve ser aberto
     document.querySelectorAll('.cert-card[data-cert]').forEach(card => {
       card.addEventListener('click', () => {
-        modalImg.src = card.dataset.cert; // pega o caminho da imagem do data-cert
-        overlay.classList.add('active');  // abre o modal
-        document.body.style.overflow = 'hidden'; // trava o scroll da página
+
+        const imagem = card.dataset.cert;
+        const tipo = card.dataset.certModal;
+
+        // Fecha os dois modais antes de abrir o correto
+        modalFormacao.classList.remove('active');
+        modalCursos.classList.remove('active');
+
+        imgFormacao.src = '';
+        imgCursos.src = '';
+
+        // Abre somente o modal correspondente
+        if (tipo === '1') {
+          imgFormacao.src = imagem;
+          modalFormacao.classList.add('active');
+        } else if (tipo === '2') {
+          imgCursos.src = imagem;
+          modalCursos.classList.add('active');
+        }
+
+        document.body.style.overflow = 'hidden';
+
       });
     });
 
-    // Função de fechar o modal
-    const fechar = () => {
-      overlay.classList.remove('active'); // esconde o modal
-      document.body.style.overflow = '';  // libera o scroll da página
+    // Função para fechar o primeiro modal
+    const fecharFormacao = () => {
+      modalFormacao.classList.remove('active');
+      imgFormacao.src = '';
+      document.body.style.overflow = '';
     };
 
-    btnClose.addEventListener('click', fechar);                               // botão ✕
-    overlay.addEventListener('click', e => { if (e.target === overlay) fechar(); }); // clique fora
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); }); // tecla Esc
+    // Função para fechar o segundo modal
+    const fecharCursos = () => {
+      modalCursos.classList.remove('active');
+      imgCursos.src = '';
+      document.body.style.overflow = '';
+    };
+
+    // Botões de fechar
+    closeFormacao.addEventListener('click', fecharFormacao);
+    closeCursos.addEventListener('click', fecharCursos);
+
+    // Fechar ao clicar fora
+    modalFormacao.addEventListener('click', e => {
+      if (e.target === modalFormacao) fecharFormacao();
+    });
+
+    modalCursos.addEventListener('click', e => {
+      if (e.target === modalCursos) fecharCursos();
+    });
+
+    // Fechar pressionando ESC
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        fecharFormacao();
+        fecharCursos();
+      }
+    });
 
   });
 </script>
+
+
 
 <!-- ─── CONTATO ─── -->
 <section id="contact" class="section-ctt">
@@ -467,7 +532,7 @@
     <div class="ctt-content">
       <h2 class="ctt-titulo">Gostou do que viu?</h2>
       <p class="ctt-subtitulo">Estou em busca do meu primeiro estágio e aberto a novos projetos! Se quiser conversar sobre uma oportunidade ou só trocar uma ideia sobre tecnologia, me manda uma mensagem.</p>
-      <a href="imgs/certif.jpg" download class="btn-fixo btn-ctt">
+      <a href="../" download class="btn-fixo btn-ctt">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-person" viewBox="0 0 16 16">
           <path d="M11 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/>
           <path d="M13 14V4.5L9.5 1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1m-3-9V2.5L12.5 5z"/>
@@ -488,7 +553,7 @@
         </a>
       
         <div class="footer-text">
-          <span class="footer-small">Transformamos ideias em presença digital.</span>
+          <span class="footer-small">Conheça a solução digital para o seu negócio.</span>
           
           <a href="https://www.instagram.com/mps_web/" target="_blank" rel="noopener" class="footer-name">
             @mps_web
@@ -498,9 +563,9 @@
       <div class="footer-socials">
         <a href="politica-de-privacidade.html" aria-label="Política de Privacidade"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href=https://wa.me/5531982579306 aria-label="WhatsApp"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/></svg></a>
-        <a href="https://www.instagram.com/miguelpoquiviqui_" aria-label="Instagram"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-        <a href="https://www.linkedin.com/in/dev-miguel-9553bb368/" aria-label="LinkedIn"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
-        <a href="https://github.com/miguelpoquiviqui" aria-label="GitHub"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg></a>
+        <a href="https://www.instagram.com/miguelpoquiviqui_" aria-label="Instagram" target="_blank"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.linkedin.com/in/miguel-poquiviqui/" aria-label="LinkedIn" target="_blank"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a href="https://github.com/miguelpoquiviqui" aria-label="GitHub" target="_blank"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg></a>
       </div>
       <p class="footer-copy">© 2026 Miguel da Silva Poquiviqui. Todos os direitos reservados.</p>
     </div>
@@ -523,8 +588,7 @@
         <div>
             <strong>🍪 Este site utiliza cookies</strong>
             <p>
-                Utilizo cookies para entender como os visitantes usam o site
-                e melhorar sua experiência. Você pode aceitar ou recusar.
+          Este site utiliza cookies para analisar a navegação dos visitantes e aprimorar a experiência de uso. Você pode aceitar ou recusar o uso de cookies.
             </p>
         </div>
 
@@ -595,5 +659,8 @@
         fecharBanner();
     });
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </body>
 </html>
