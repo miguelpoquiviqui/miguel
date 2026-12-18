@@ -39,34 +39,6 @@ if (hamburger && mobileNav) {
     }
   });
 }
- 
-/* ─── CONTADORES ─── */
-function animateCounter(el, target, isDecimal) {
-  const duration = 2000, start = performance.now();
-  function update(now) {
-    const p = Math.min((now - start) / duration, 1);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = isDecimal ? (target * e).toFixed(1) : Math.floor(target * e).toString();
-    if (p < 1) requestAnimationFrame(update);
-    else el.textContent = isDecimal ? target.toFixed(1) : target.toString();
-  }
-  requestAnimationFrame(update);
-}
- 
-const statsSection = document.querySelector('.section-stats');
-let statsAnimated = false;
-if (statsSection) {
-  new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !statsAnimated) {
-        statsAnimated = true;
-        document.querySelectorAll('.stat-number').forEach(el => {
-          animateCounter(el, parseFloat(el.dataset.target), el.classList.contains('stat-decimal'));
-        });
-      }
-    });
-  }, { threshold: 0.3 }).observe(statsSection);
-}
 
  
 /* ─── REVEAL ON SCROLL ─── */
@@ -99,6 +71,56 @@ revealEls.forEach((el, i) => {
     el.style.transform = 'translateY(0)';
   });
 });
+
+
+/* ─── REVELAÇÃO INTERATIVA DO CAPACETE ─── */
+const heroReveal = document.querySelector('#heroReveal');
+const imagemCapacete = heroReveal?.querySelector('.hero-imagem-capacete');
+
+if (heroReveal && imagemCapacete) {
+  let mouseX = 50;
+  let mouseY = 50;
+  let atualX = 50;
+  let atualY = 50;
+  let raio = 0;
+  let raioAlvo = 0;
+  let animacao;
+
+  function animarReveal() {
+    atualX += (mouseX - atualX) * 0.12;
+    atualY += (mouseY - atualY) * 0.12;
+    raio += (raioAlvo - raio) * 0.10;
+
+    const mascara = `radial-gradient(circle ${raio}px at ${atualX}% ${atualY}%, #000 0%, #000 55%, transparent 100%)`;
+
+    imagemCapacete.style.webkitMaskImage = mascara;
+    imagemCapacete.style.maskImage = mascara;
+
+    if (Math.abs(raioAlvo - raio) > 0.5 || Math.abs(mouseX - atualX) > 0.1 || Math.abs(mouseY - atualY) > 0.1) {
+      animacao = requestAnimationFrame(animarReveal);
+    } else {
+      cancelAnimationFrame(animacao);
+      animacao = null;
+    }
+  }
+
+  heroReveal.addEventListener('pointermove', (e) => {
+    const rect = heroReveal.getBoundingClientRect();
+
+    mouseX = ((e.clientX - rect.left) / rect.width) * 100;
+    mouseY = ((e.clientY - rect.top) / rect.height) * 100;
+    raioAlvo = 140;
+
+    if (!animacao) animacao = requestAnimationFrame(animarReveal);
+  });
+
+  heroReveal.addEventListener('pointerleave', () => {
+    raioAlvo = 0;
+
+    if (!animacao) animacao = requestAnimationFrame(animarReveal);
+  });
+}
+
  
 /* ─── SMOOTH SCROLL ─── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -148,5 +170,61 @@ window.addEventListener("load", () => {
       }, 700);
 
   }, 2000);
+
+});
+
+
+/* ─── TEXT REVEAL COM GSAP ─── */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Verifica se o GSAP e o ScrollTrigger estão disponíveis
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+    console.warn("GSAP ou ScrollTrigger não foram carregados.");
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const paragraph = document.querySelector(".ex-desc");
+
+  if (!paragraph) return;
+
+  // Separa o texto em palavras
+  const text = paragraph.textContent.trim();
+  const words = text.split(/(\s+)/);
+
+  paragraph.innerHTML = "";
+
+  words.forEach(word => {
+
+    if (/^\s+$/.test(word)) {
+      paragraph.appendChild(document.createTextNode(word));
+      return;
+    }
+
+    const span = document.createElement("span");
+    span.classList.add("ex-word");
+    span.textContent = word;
+
+    paragraph.appendChild(span);
+
+  });
+
+  const wordsElements = paragraph.querySelectorAll(".ex-word");
+
+  // Animação vinculada à rolagem
+  gsap.to(wordsElements, {
+    color: "#ffffff",
+    stagger: 0.12,
+    ease: "none",
+
+    scrollTrigger: {
+      trigger: paragraph,
+      start: "top 85%",
+      end: "bottom 45%",
+      scrub: 1
+    }
+  });
 
 });
